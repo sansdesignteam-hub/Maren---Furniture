@@ -68,6 +68,15 @@ nav .cart:hover,nav .cart:focus-visible{background:#FBF3E8;color:#24140B}
 .card:hover .buyrow i{width:128px;background:#A4501F}
 .card:hover .buyrow i:not(.added):after{content:"Add to cart";font-size:13px;font-weight:500;margin-left:8px}
 .card .buyrow i:active{scale:.94}
+/* hero button hover */
+#s>.cta{cursor:pointer;outline:0;transition:box-shadow .4s,translate .35s cubic-bezier(.3,1.5,.4,1)}
+.cta i{position:relative;overflow:hidden;transition:background .35s,scale .35s cubic-bezier(.3,1.5,.4,1)}
+.cta i span,.cta i:before{transition:translate .45s cubic-bezier(.7,0,.2,1)}
+.cta i:before{content:"→";position:absolute;inset:0;display:grid;place-items:center;translate:-100% 0}
+.cta:hover,.cta:focus-visible{box-shadow:0 16px 40px #0d060280}
+.cta:hover i,.cta:focus-visible i{background:#A4501F;scale:1.08}
+.cta:hover i span,.cta:focus-visible i span{translate:46px 0}
+.cta:hover i:before,.cta:focus-visible i:before{translate:3px 0}
 
 #page{width:1600px;transform-origin:0 0;background:#F4ECDF;color:#24140B;font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif}
 #page section,.s-foot{position:relative;padding:150px 40px;overflow:hidden}
@@ -170,7 +179,7 @@ small{font-size:14px;opacity:.65;display:block}
 <div class="dot"></div><div class="ln"></div>
 <div class="card"><div class="thumb"></div><div style="flex:1;padding:6px 6px 0 0"><b>Haru Curved Sofa</b><small>Olive bouclé, solid walnut</small><div class="buyrow"><span>$1,890</span><i>+</i></div></div></div>
 <p class="desc">A low, generous curve,<br>made to be <em>sunk into.</em></p>
-<div class="cta">Shop the collection<i>→</i></div>
+<div class="cta" tabindex="0">Shop the collection<i><span>→</span></i></div>
 <footer><span>Responsibly sourced wood →</span><span>The Haru series →</span><span>Made to order, 6 weeks →</span></footer>
 </main>
 <section class="s-say">We build furniture <i style="background-image:url(web/08-story-craftsman.jpg)"></i> from honest wood<br><i style="background-image:url(web/10-swatch-teak.jpg)"></i> and soft cloth, for rooms<br>where <em>nobody is in a hurry</em> <i style="background-image:url(web/09-room-living.jpg)"></i></section>

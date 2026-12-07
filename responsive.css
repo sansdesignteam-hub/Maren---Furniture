@@ -95,7 +95,7 @@ html #page .mt{clip-path:none!important}
 /* footer */
 html #page .ft{padding:80px 20px 0}
 html #page .ft h2{font-size:clamp(40px,11vw,70px)}
-html #page .ft .top{grid-template-columns:1fr;gap:28px;padding-bottom:56px}
+html #page .ft .top{grid-template-columns:1fr;gap:28px;padding-bottom:12px;border-bottom:0}
 html #page .inp{font-size:16px;gap:12px}
 html #page .fc{grid-template-columns:1fr 1fr;gap:32px 16px;padding:44px 0}
 html #page .fc>div:first-child{grid-column:1/-1}

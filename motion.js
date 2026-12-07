@@ -83,7 +83,7 @@ const enter=(el,span)=>clamp((innerHeight-el.getBoundingClientRect().top)/(inner
 let cur=scrollY, pinned=false;
 const tick=()=>{
   cur+=(scrollY-cur)*.11; if(Math.abs(scrollY-cur)<.5)cur=scrollY;
-  const k=Math.min(1,document.documentElement.clientWidth/1600), y=cur/k;
+  const k=document.documentElement.clientWidth/1600, y=cur/k;
   layers.forEach(l=>l.style.scale=1+Math.min(y,1200)*.00009);
   big.style.translate=`0 ${Math.min(y*.46,330)}px`;
   kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);

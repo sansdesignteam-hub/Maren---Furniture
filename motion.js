@@ -5,8 +5,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- popups and cart (always on) ---------- */
 const bar=document.createElement('div');bar.className='bar2';
-bar.innerHTML='<strong>maren</strong><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><b>Cart (<span>2</span>)</b>';
-let count=2;
+bar.innerHTML='<strong>maren</strong><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><b>Cart (<span>0</span>)</b>';
+let count=0;
 const navCart=$('#s nav *').find(e=>!e.children.length&&/Cart/.test(e.textContent));
 const setCount=d=>{count+=d;one('span',bar).textContent=count;if(navCart)navCart.textContent=`Cart (${count})`;
   one('b',bar).animate([{scale:1},{scale:1.25},{scale:1}],{duration:450,easing:'ease-out'})};

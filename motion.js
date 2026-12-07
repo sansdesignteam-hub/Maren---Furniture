@@ -69,21 +69,26 @@ const photo=one('.mg>img'), frame=document.createElement('div');frame.className=
 const swap=document.createElement('img');swap.className='swap';frame.append(swap);io.observe(one('.mg'));
 $('.row').forEach(r=>{r.onmouseenter=()=>{swap.src=one('img',r).src;frame.classList.add('alt')};r.onmouseleave=()=>frame.classList.remove('alt')});
 
-/* furniture leans toward the cursor, buttons are magnetic */
+/* furniture leans toward the cursor */
 $('.lu article').forEach(a=>{const img=one('.box img',a);
   a.onmousemove=e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;img.style.rotate=x*5+'deg';img.style.scale=1.06};
   a.onmouseleave=()=>{img.style.rotate='';img.style.scale=''}});
-$('#s .cta,.tot .pill,.inf i').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`};b.onmouseleave=()=>b.style.translate=''});
 
 /* ---------- scroll-linked motion, eased ---------- */
 const cards=$('.arc a'), big=one('#s .big'), kick=one('#s .kick'), layers=$('#s .bg,#s .front'),
   stage=one('.stage'), quote=one('.q>img'), growers=$('.mt,.q'), arc=one('.arc');
+const hero=one('#s'), next=one('.s-say');
 const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
 const enter=(el,span)=>clamp((innerHeight-el.getBoundingClientRect().top)/(innerHeight*span));
 let cur=scrollY, pinned=false;
 const tick=()=>{
   cur+=(scrollY-cur)*.11; if(Math.abs(scrollY-cur)<.5)cur=scrollY;
   const k=document.documentElement.clientWidth/1600, y=cur/k;
+  /* section 2 glides over a slower, dimming hero */
+  const raw=scrollY/k, h=clamp(raw/1200);
+  hero.style.translate=`0 ${Math.min(raw,1200)*.45}px`;
+  hero.style.setProperty('--dim',(h*.75).toFixed(3));
+  next.style.borderRadius=`${80*(1-clamp((raw-700)/500))}px ${80*(1-clamp((raw-700)/500))}px 0 0`;
   layers.forEach(l=>l.style.scale=1+Math.min(y,1200)*.00009);
   big.style.translate=`0 ${Math.min(y*.46,330)}px`;
   kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);

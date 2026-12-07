@@ -5,7 +5,7 @@ html,body{overflow-x:hidden}
 html #page{width:100%;transform:none!important}
 
 /* hero: the photo, headline and cutout keep one shared coordinate box */
-html #page #s{--top:92px;width:100%;height:auto;display:flex;flex-direction:column;padding:calc(var(--top) + 90vw) 20px 28px;translate:none!important;background:#1d0f07}
+html #page #s{--top:92px;width:100%;height:auto;display:flex;flex-direction:column;padding:calc(var(--top) + 90vw) 20px 60px;translate:none!important;background:#1d0f07}
 html #page #s>.bg,html #page #s>.front,html #page #s>.big{position:absolute;inset:auto;top:var(--top);left:-22.5vw;width:124vw;height:93vw;max-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
 html #page #s>.big{-webkit-mask-image:none;mask-image:none;translate:none!important}
 html #page #s>.shade,html #page #s>.dot,html #page #s>.ln{display:none}
@@ -23,7 +23,9 @@ html #page .card b{font-size:20px}
 html #page .card .buyrow{margin-top:12px}
 html #page #s>footer{order:4;margin-top:30px;flex-direction:column;gap:10px;font-size:11px}
 
-html #page .s-say{font-size:clamp(30px,8vw,52px);line-height:1.34;padding:70px 20px;border-radius:32px 32px 0 0!important}
+html #page .s-say{z-index:5;margin-top:-32px;font-size:clamp(25px,7.7vw,58px);line-height:1.42;padding:72px 16px;border-radius:32px 32px 0 0!important}
+html #page .s-say br.m{display:inline}
+html #page .s-say br.d{display:none}
 html #page .s-say i{height:.95em;vertical-align:-.12em}
 html #page .s-say i,html #page .s-say i.lit{width:2.1em!important;margin:0 2px!important}
 

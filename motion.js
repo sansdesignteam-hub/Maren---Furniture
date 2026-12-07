@@ -31,6 +31,17 @@ const all=one('.tot .room');
 all.onclick=()=>{pins.forEach((p,i)=>setTimeout(()=>{const b=one('.add',p);if(!b.classList.contains('added')){b.classList.add('added');one('.lb',b).textContent='Added';setCount(1);fly(one(':scope>button',p))}},i*180));one('.lb',all).textContent='Room added'};
 
 document.body.append(bar);
+const small=matchMedia('(max-width:1023px)');
+const sheet=document.createElement('div');sheet.className='sheet';
+sheet.innerHTML='<button aria-label="Close menu">×</button><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><a href=".ft">Contact</a>';
+document.body.append(sheet);
+const menu=one('#s nav .menu');
+menu.onclick=()=>{if(small.matches)sheet.classList.add('on')};
+one('button',sheet).onclick=()=>sheet.classList.remove('on');
+$('a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();sheet.classList.remove('on');one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+/* on small screens the popup is a bottom sheet: start closed, close once the room is gone */
+if(small.matches)open(null);
+new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)}).observe(one('.rm'));
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
 const css=document.createElement('link');css.rel='stylesheet';css.href='motion.css';document.head.append(css);
 if(calm)return;
@@ -83,29 +94,36 @@ const enter=(el,span)=>clamp((innerHeight-el.getBoundingClientRect().top)/(inner
 let cur=scrollY, pinned=false;
 const tick=()=>{
   cur+=(scrollY-cur)*.11; if(Math.abs(scrollY-cur)<.5)cur=scrollY;
-  const k=document.documentElement.clientWidth/1600, y=cur/k;
+  const m=small.matches, k=m?1:document.documentElement.clientWidth/1600, y=cur/k;
+  const raw=scrollY/k;
+  if(!m){
+  const h=clamp(raw/1200);
   /* section 2 glides over a slower, dimming hero */
-  const raw=scrollY/k, h=clamp(raw/1200);
   hero.style.translate=`0 ${Math.min(raw,1200)*.45}px`;
   hero.style.setProperty('--dim',(h*.75).toFixed(3));
   next.style.borderRadius=`${80*(1-clamp((raw-700)/500))}px ${80*(1-clamp((raw-700)/500))}px 0 0`;
   layers.forEach(l=>l.style.scale=1+Math.min(y,1200)*.00009);
   big.style.translate=`0 ${Math.min(y*.46,330)}px`;
   kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);
+  }
   const p=clamp((innerHeight*.9-say.getBoundingClientRect().top)/(innerHeight*.55));
   parts.forEach((s,i)=>s.classList.toggle('lit',i<p*parts.length));
+  if(!m){
   const e=out(enter(arc,.75));
   cards.forEach((a,i)=>{a.style.transform=`translate(${(2-i)*300*(1-e)}px,${[90,24,0,24,90][i]*e+140*(1-e)}px) rotate(${(i-2)*(4*e-9*(1-e))}deg) scale(${.82+.18*e})`;a.style.zIndex=3-Math.abs(i-2)});
+  }
   const g=enter(ghost.parentElement,.9);
   letters.forEach((s,i)=>{const t=out(clamp(g*1.8-i*.11));s.style.translate=`0 ${(1-t)*260}px`;s.style.rotate=`${(1-t)*14}deg`;s.style.opacity=t});
+  if(!m){
   ghost.style.translate=`${(prog(ghost.parentElement)-.5)*-200}px 0`;
   growers.forEach(s=>{const t=out(enter(s,.8));s.style.clipPath=t>.999?'none':`inset(0 ${(1-t)*110}px round ${(1-t)*70}px)`});
   stage.style.scale=1.18-.18*out(enter(stage.parentElement,1));
   quote.style.scale=1.14;quote.style.translate=`0 ${(prog(quote.parentElement)-.5)*120}px`;
-  bar.classList.toggle('on',y>1100&&one('.ft').getBoundingClientRect().top>90);
+  }else{growers.forEach(g=>g.style.clipPath='');}
+  bar.classList.toggle('on',y>(m?hero.offsetHeight:1100)&&one('.ft').getBoundingClientRect().top>90);
   requestAnimationFrame(tick);
 };
 tick();
 /* open the first popup once the room is on screen */
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>{if(!pins.some(p=>p.classList.contains('open')))open(pins[0])},900);o.disconnect()}},{threshold:.6}).observe(one('.rm'));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!small.matches){setTimeout(()=>{if(!pins.some(p=>p.classList.contains('open')))open(pins[0])},900);o.disconnect()}},{threshold:.6}).observe(one('.rm'));
 })();

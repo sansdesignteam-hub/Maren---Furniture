@@ -1,0 +1,63 @@
+.bar2{position:fixed;left:50%;top:14px;translate:-50% -90px;z-index:9;display:flex;align-items:center;gap:30px;padding:12px 14px 12px 26px;border-radius:99px;background:#1a0d06e6;backdrop-filter:blur(12px);color:#FBF3E8;font:500 14px 'Instrument Sans',sans-serif;white-space:nowrap;transition:translate .6s cubic-bezier(.3,1.4,.4,1)}
+.bar2.on{translate:-50% 0}.bar2 strong{font:400 19px 'Marcellus',serif}
+.bar2 a{color:inherit;text-decoration:none;opacity:.8}.bar2 b{background:#FBF3E8;color:#24140b;border-radius:99px;padding:6px 14px}
+@media(max-width:700px){.bar2 a{display:none}}
+.fly{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;background:#C8662C;z-index:20;pointer-events:none}
+.inf i,.tot .pill{cursor:pointer;transition:background .3s,color .3s,translate .35s cubic-bezier(.3,1.5,.4,1)}
+.inf i:hover,.inf i.added{background:#24140b;color:#FBF3E8}
+@media (prefers-reduced-motion:no-preference){
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:30;background:#1a0d06;display:grid;place-items:center;color:#FBF3E8;font:400 clamp(60px,9vw,150px)/1.2 'Marcellus',serif;animation:lift 1s 1.35s cubic-bezier(.8,0,.15,1) forwards}
+.curtain div{overflow:hidden;padding:0 10px}.curtain span{display:inline-block;animation:rise .9s calc(var(--i)*.08s) both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{translate:0 120%;rotate:8deg}}
+@keyframes lift{to{clip-path:inset(0 0 100% 0)}}
+@keyframes zoom{from{transform:scale(1.18)}}
+@keyframes up{from{opacity:0;translate:0 240px}}
+@keyframes fade{from{opacity:0;translate:0 40px}}
+.intro #s .bg,.intro #s .front{animation:zoom 2.4s 1.35s both cubic-bezier(.16,.8,.2,1)}
+.intro #s .big text{animation:up 1.8s 1.8s both cubic-bezier(.16,.8,.2,1)}
+.intro #s .kick{animation:fade 1.2s 2.15s both}
+.intro #s .card{animation:fade .9s 2.5s both cubic-bezier(.3,1.5,.4,1)}
+.intro #s .desc,.intro #s .cta,.intro #s nav{animation:fade 1s 2.4s both}
+/* headline masks */
+.ln1{display:block;overflow:hidden;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.ln1>span{display:block;translate:0 125%;rotate:4deg;transform-origin:0 0;transition:translate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1),rotate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1)}
+.lines.in .ln1>span{translate:0 0;rotate:0deg}
+.rv{opacity:0;translate:0 60px;filter:blur(8px);transition:opacity 1s var(--d),translate 1.2s var(--d) cubic-bezier(.2,.7,.2,1),filter 1s var(--d),background .3s,padding .4s}
+.rv.in{opacity:1;translate:0 0;filter:none}
+/* statement */
+.s-say .w{opacity:.12;display:inline-block;translate:0 14px;transition:opacity .4s,translate .6s}.s-say .w.lit{opacity:1;translate:0 0}
+.s-say i{width:0!important;margin:0!important;transition:width .9s cubic-bezier(.3,1.4,.4,1),margin .9s}
+.s-say i.lit{width:178px!important;margin:0 6px!important}
+/* categories */
+.arc a{cursor:pointer;transition:translate .5s cubic-bezier(.3,1.5,.4,1)}.arc a:hover{translate:0 -28px}
+.arc img{transition:scale .9s cubic-bezier(.2,.7,.2,1),rotate .9s}.arc a:hover img{scale:1.12;rotate:-2deg}
+/* furniture drops onto the floor line */
+.drop .box img{translate:0 -260px;opacity:0;transform-origin:50% 100%;transition:translate .9s var(--d) cubic-bezier(.34,1.45,.5,1),opacity .4s var(--d),rotate .4s,scale .4s}
+.drop .box:before{opacity:0;scale:.3;transition:opacity .8s var(--d),scale .8s var(--d)}
+.drop .inf,.drop .dim{opacity:0;translate:0 30px;transition:opacity .8s calc(var(--d) + .45s),translate .9s calc(var(--d) + .45s),scale 1s calc(var(--d) + .6s)}
+.drop .dim{scale:0 1}
+.drop.in .box img{translate:0 0;opacity:1}.drop.in .box:before{opacity:1;scale:1}
+.drop.in .inf,.drop.in .dim{opacity:1;translate:0 0;scale:1}
+.drop.in:hover .box img{translate:0 -24px}.drop.in:hover .box:before{opacity:.45;scale:.8}
+/* materials */
+.frame{position:relative;width:660px;height:860px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.8,0,.15,1)}
+.mg.in .frame{clip-path:inset(0)}
+.frame img{width:100%;height:100%;object-fit:cover;scale:1.3;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.mg.in .frame img{scale:1}
+.frame>img:first-child{object-view-box:inset(2.5% 1% 0 1%)}
+.frame .swap{position:absolute;inset:0;clip-path:circle(0 at 100% 50%);scale:1.2;transition:clip-path .8s cubic-bezier(.6,0,.2,1),scale 1.2s}
+.frame.alt .swap{clip-path:circle(150% at 100% 50%);scale:1}
+.row{cursor:pointer}.row:hover{background:#fbf3e80d;padding:0 22px}
+.row img{transition:scale .6s cubic-bezier(.3,1.5,.4,1),rotate .6s}.row:hover img{scale:1.12;rotate:-4deg}
+/* room pins */
+@keyframes ping{0%{box-shadow:0 0 0 0 #fbf3e8cc}100%{box-shadow:0 0 0 26px #fbf3e800}}
+.n>button{animation:ping 1.8s infinite}
+.rm{clip-path:inset(12% 8% round 40px);transition:clip-path 1.4s cubic-bezier(.7,0,.15,1)}.rm.in{clip-path:inset(0)}
+.n.open .pop>*{animation:fade .6s .08s both}.n.open .pop>.pi{animation-delay:.18s}
+/* quote and footer */
+.q .w{display:inline-block;opacity:0;translate:0 40px;filter:blur(10px);transition:opacity .8s calc(var(--i)*.07s),translate .9s calc(var(--i)*.07s) cubic-bezier(.2,.8,.2,1),filter .8s calc(var(--i)*.07s)}
+.q blockquote.in .w{opacity:1;translate:0 0;filter:none}
+.giant text{transition:translate 1.8s cubic-bezier(.16,.8,.2,1)}.giant:not(.in) text{translate:0 390px}
+.lu .ghost span{display:inline-block}
+}

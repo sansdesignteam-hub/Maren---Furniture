@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Maren — Landing page</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@1&family=Instrument+Sans:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#1d0f07;overflow-x:hidden}
+#s{width:1600px;height:1200px;position:relative;overflow:hidden;color:#FBF3E8;font:400 15px/1.55 'Instrument Sans',system-ui,sans-serif}
+#s>*{position:absolute}.bg{inset:0;width:1600px;height:1200px}
+.shade{inset:0;background:linear-gradient(#140a04b0,transparent 38%,transparent 72%,#140a04cc)}
+nav{left:40px;right:40px;top:28px;display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #fbf3e833}
+nav div{display:flex;gap:36px;align-items:center}.logo{font:italic 500 25px/.92 'Instrument Sans';letter-spacing:-.03em;position:absolute;left:50%;margin-left:-32px;top:-2px}
+.menu{width:34px;height:34px;border-radius:50%;background:#FBF3E8;color:#211C17;display:grid;place-items:center}
+h1{left:356px;top:132px;font:400 170px/.92 'Marcellus',serif;letter-spacing:-.035em}
+h1 span{display:block;padding-left:150px}
+.card{left:1010px;top:700px;display:flex;gap:18px;padding:12px;border-radius:20px;background:#fbf3e8f2;color:#211C17;width:430px}
+.thumb{flex:none;width:130px;height:120px;border-radius:12px;background:#EDE4D6 url(web/hero-sofa.png) center/118% no-repeat}
+.card b{display:block;font:400 23px 'Marcellus'}.card small{font-size:13px;color:#6d6258}
+.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:19px}
+.buyrow i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#211C17;color:#fff;display:grid;place-items:center}
+.dot{left:900px;top:770px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 9px #ffffff40}
+.ln{left:920px;top:780px;width:90px;height:1px;background:#fff9}
+.desc{left:40px;bottom:112px;width:330px}
+.cta{right:40px;bottom:108px;display:flex;gap:20px;align-items:center;background:#FBF3E8;color:#211C17;border-radius:99px;padding:8px 8px 8px 28px;font-weight:500;font-size:17px}
+.cta i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#211C17;color:#fff;display:grid;place-items:center}
+footer{left:40px;right:40px;bottom:30px;display:flex;justify-content:space-between;border-top:1px solid #fbf3e833;padding-top:20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{left:0;width:1600px;top:188px;text-align:center;font:400 372px/1 'Marcellus',serif;letter-spacing:-.05em;padding-left:150px;white-space:nowrap}
+.kick{left:372px;top:120px;font:italic 400 92px/1 'Instrument Serif',serif;color:#F0C9A0;z-index:0}
+.front{inset:0;width:1600px;height:1200px;pointer-events:none}
+.desc{left:40px;bottom:108px;width:600px;font:400 34px/1.18 'Marcellus',serif;letter-spacing:-.01em}
+.desc em{font-family:'Instrument Serif';font-size:1.12em;color:#F0C9A0}
+.big{left:0;top:0;width:1600px;height:1200px;fill:#FBF3E8;font:400 280px 'Marcellus',serif}
+.kick{left:318px;top:132px;font-size:104px}
+/* glowing hotspot */
+.dot{background:#FFF6E4;box-shadow:0 0 0 7px #ffd9964d,0 0 18px 6px #ffcf80cc,0 0 46px 18px #ffb54766;cursor:pointer}
+.dot:before,.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #FFE3B0;opacity:0}
+.ln{background:linear-gradient(90deg,#FFE3B0,#fff6)}
+.buyrow i{cursor:pointer;transition:background .3s,scale .2s}.buyrow i.added{background:#A4501F}
+@media (prefers-reduced-motion:no-preference){
+.dot{animation:glow 1.8s ease-in-out infinite}
+.dot:before{animation:ring 2.4s ease-out infinite}.dot:after{animation:ring 2.4s 1.2s ease-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px #ffd99630,0 0 30px 12px #ffcf80,0 0 80px 34px #ffb54780}}
+@keyframes ring{0%{opacity:1;scale:1}100%{opacity:0;scale:4}}
+}
+#s:has(.dot:hover) .card{box-shadow:0 0 0 3px #FFE3B0,0 20px 60px #ffb54766}.card{transition:box-shadow .35s}
+
+#page{width:1600px;transform-origin:0 0;background:#F4ECDF;color:#24140B;font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif}
+#page section,.s-foot{position:relative;padding:150px 40px;overflow:hidden}
+.t{font:400 88px/1 'Marcellus',serif;letter-spacing:-.03em}
+.t em,.s-say em,.s-quote em{font-family:'Instrument Serif',serif;font-size:1.1em;color:#A4501F}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:70px}
+.more{border:1px solid #24140b44;border-radius:99px;padding:15px 28px;font-weight:500}
+h3{font:400 28px/1.2 'Marcellus',serif}
+small{font-size:14px;opacity:.65;display:block}
+.fit{width:100%;height:100%;object-fit:cover;display:block}
+/* statement */
+#page .s-say{text-align:center;font:400 76px/1.3 'Marcellus',serif;letter-spacing:-.025em;padding:170px 80px}
+.s-say i{display:inline-block;width:178px;height:76px;border-radius:99px;vertical-align:-6px;background-size:cover;background-position:center;margin:0 6px}
+/* arc categories */
+#page .s-cat{padding-top:20px}
+.arc{display:flex;justify-content:center;gap:24px;height:540px;margin:0 -140px}
+.arc a{width:330px;flex:none}
+.arc div{height:420px;border-radius:200px 200px 20px 20px;overflow:hidden;margin-bottom:18px}
+.arc a{text-align:center}
+.arc a:nth-child(1),.arc a:nth-child(5){transform:translateY(90px) rotate(var(--r))}
+.arc a:nth-child(2),.arc a:nth-child(4){transform:translateY(24px) rotate(var(--r))}
+
+#page .v{padding:180px 80px}
+.v h2{font:400 104px/.98 'Marcellus',serif;letter-spacing:-.035em}
+.v h2 em,.q em,.ft h2 em{font-family:'Instrument Serif',serif;font-size:1.1em;color:#A4501F}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.lk{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:6px;font-weight:500}
+.hd{display:grid;grid-template-columns:1fr 360px;align-items:end;margin-bottom:96px}
+.hd p{font-size:18px;line-height:1.6;margin-bottom:24px}
+#page .lu{padding:150px 80px 160px;background:#EFE4D2;position:relative}
+.lu h2{position:relative;text-align:center;font:400 104px/1 'Marcellus',serif;letter-spacing:-.035em}
+.lu .ghost{position:absolute;left:0;width:100%;top:205px;text-align:center;font:italic 400 520px/1 'Instrument Serif',serif;letter-spacing:-.03em;color:#A4501F;opacity:.92}
+.lu .intro{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:0}
+.lu .intro p{width:250px;font-size:15px;line-height:1.6}.lu .intro p:last-child{text-align:right}
+.line{position:relative;display:grid;grid-template-columns:400px 310px 260px 420px;column-gap:16px;margin-top:230px}
+.obj{height:420px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #24140b}
+.box{position:relative;line-height:0}.box img{position:relative;display:block}
+.box:before{content:"";position:absolute;left:-4%;right:-4%;bottom:-9px;height:24px;background:radial-gradient(closest-side,#2414088c,transparent)}
+.dim{display:flex;align-items:center;gap:10px;margin:14px auto 40px;font-size:12px;letter-spacing:.12em;opacity:.65}
+.dim:before,.dim:after{content:"";flex:1;height:9px;background:linear-gradient(#24140b,#24140b) center/100% 1px no-repeat}
+.dim:before{border-left:1px solid #24140b}.dim:after{border-right:1px solid #24140b}
+.inf{padding:0 8px}.inf h3{font-size:28px}.inf small{margin-top:4px;font-size:15px}
+.inf div{display:flex;justify-content:space-between;align-items:center;margin-top:26px;border-top:1px solid #24140b33;padding-top:18px}
+.inf b{font:400 26px 'Marcellus',serif}.inf i{font-style:normal;width:46px;height:46px;border-radius:50%;border:1px solid #24140b;display:grid;place-items:center;font-size:22px}
+.lu .foot1{text-align:center;margin-top:90px}
+/* materials */
+#page .mt{background:#1A0D06;color:#FBF3E8}
+.mt h2 em,.q em,.ft h2 em{color:#E8BC8F}
+.mg{display:grid;grid-template-columns:660px 1fr;gap:100px}
+.mg>img{width:660px;height:860px;object-fit:cover;object-view-box:inset(2.5% 1% 0 1%)}
+#page{display:flow-root}.ft{margin-bottom:-1px}
+.rows{display:flex;flex-direction:column;border-top:1px solid #fbf3e830}
+.row{flex:1;display:grid;grid-template-columns:104px 1fr 200px;gap:36px;align-items:center;border-bottom:1px solid #fbf3e830}
+.row img{width:104px;height:132px;object-fit:cover}
+.row h3{font-size:44px;margin-bottom:6px}.row p{opacity:.65}
+.row div:last-child{text-align:right}
+/* room */
+.rm{position:relative;overflow:hidden}.stage{position:relative}.stage>.main{width:100%;display:block}
+.n{position:absolute;width:44px;height:44px;margin:-22px;z-index:2}.n:hover,.n.open{z-index:5}
+.n>button{width:44px;height:44px;border-radius:50%;border:0;background:#FBF3E8;color:#24140B;font:400 24px 'Marcellus',serif;cursor:pointer;box-shadow:0 0 0 8px #fbf3e84d;transition:rotate .45s cubic-bezier(.3,1.6,.4,1),background .3s,color .3s}
+.n:hover>button,.n.open>button{rotate:45deg;background:#24140B;color:#FBF3E8}
+.pop{position:absolute;width:290px;padding:10px;background:#FBF3E8;color:#24140B;box-shadow:0 30px 60px #1a0d0655;opacity:0;visibility:hidden;scale:.7;transition:opacity .35s,scale .55s cubic-bezier(.3,1.5,.4,1),translate .55s cubic-bezier(.3,1.5,.4,1),visibility .35s}
+.pop:after{content:"";position:absolute;width:100%;height:100%;left:0;top:0;z-index:-1}
+.pop.top{left:-123px;bottom:60px;transform-origin:50% 100%;translate:0 24px}
+.pop.left{right:60px;top:-150px;transform-origin:100% 50%;translate:24px 0}
+.pop.top:before,.pop.left:before{content:"";position:absolute}.pop.top:before{left:0;right:0;top:100%;height:20px}.pop.left:before{top:0;bottom:0;left:100%;width:20px}
+.n:hover .pop,.n.open .pop,.n:focus-within .pop{opacity:1;visibility:visible;scale:1;translate:0 0}
+.pop img{width:100%;height:170px;object-fit:cover;display:block}
+.pop .pi{padding:16px 8px 6px}.pop h3{font-size:23px}
+.pop .pr1{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #24140b26}
+.pop .pr1 b{font:400 24px 'Marcellus',serif}
+.pop .add{border:0;background:#24140B;color:#FBF3E8;border-radius:99px;padding:11px 20px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .3s}
+.pop .add.added{background:#A4501F}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+.tot .pill{background:#24140B;color:#FBF3E8;align-self:center;padding:20px 38px}
+/* quote */
+#page .q{position:relative;height:900px;padding:0;color:#FBF3E8;background:#1A0D06}
+.q>img{position:absolute;inset:0;width:1600px;height:900px;object-fit:cover}
+.q blockquote{position:absolute;left:80px;top:190px;width:620px;font:400 62px/1.16 'Marcellus',serif;letter-spacing:-.02em}
+.q cite{position:absolute;left:80px;bottom:90px;font-style:normal;width:520px;border-top:1px solid #fbf3e840;padding-top:22px;display:flex;justify-content:space-between}
+/* footer */
+.ft{background:#1A0D06;color:#FBF3E8;padding:150px 80px 0;position:relative;overflow:hidden}
+.ft h2{font:400 80px/1 'Marcellus',serif;letter-spacing:-.03em}
+.ft .top{display:grid;grid-template-columns:1fr 560px;align-items:end;padding-bottom:100px;border-bottom:1px solid #fbf3e830}
+.inp{display:flex;justify-content:space-between;border-bottom:1px solid #fbf3e880;padding-bottom:20px;font-size:20px}
+.inp span:first-child{opacity:.55}
+.fc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:72px 0 90px;line-height:2.3}
+.fc .lab{display:block;margin-bottom:14px}
+.giant{display:block;width:1440px;height:352px;fill:#FBF3E8;font:400 500px 'Marcellus',serif}
+.leg{display:flex;justify-content:space-between;padding:36px 0;margin-top:36px;border-top:1px solid #fbf3e830;font-size:13px;opacity:.6}
+</style>
+<div id="page"><main id="s">
+<img class="bg" src="web/hero-cine.jpg" alt="Olive bouclé sofa in a walnut-panelled room"><div class="shade"></div>
+<nav><div><span class="menu">≡</span>Collections&nbsp;⌄<span>Rooms&nbsp;⌄</span><span>Materials</span></div><span class="logo">maren<br>studio</span><div><span>Search</span><span>Sign in</span><span>Cart (2)</span></div></nav>
+<div class="kick">made for slow</div><svg class="big" viewBox="0 0 1600 1200"><text x="312" y="446" textLength="1248" lengthAdjust="spacingAndGlyphs">EVENINGS</text></svg><img class="front" src="web/hero-cine-front.png" alt="">
+<div class="dot"></div><div class="ln"></div>
+<div class="card"><div class="thumb"></div><div style="flex:1;padding:6px 6px 0 0"><b>Haru Curved Sofa</b><small>Olive bouclé, solid walnut</small><div class="buyrow"><span>$1,890</span><i>+</i></div></div></div>
+<p class="desc">A low, generous curve,<br>made to be <em>sunk into.</em></p>
+<div class="cta">Shop the collection<i>→</i></div>
+<footer><span>Responsibly sourced wood →</span><span>The Haru series →</span><span>Made to order, 6 weeks →</span></footer>
+</main>
+<section class="s-say">We build furniture <i style="background-image:url(web/08-story-craftsman.jpg)"></i> from honest wood<br><i style="background-image:url(web/10-swatch-teak.jpg)"></i> and soft cloth, for rooms<br>where <em>nobody is in a hurry</em> <i style="background-image:url(web/09-room-living.jpg)"></i></section>
+<section class="s-cat"><div class="arc"><a style="--r:-8deg"><div><img class="fit" src="web/02-cat-lounge-chair.jpg" alt="Lounge chairs"></div><h3>Lounge chairs</h3><small>24 pieces</small></a><a style="--r:-4deg"><div><img class="fit" src="web/03-cat-coffee-table.jpg" alt="Coffee tables"></div><h3>Coffee tables</h3><small>18 pieces</small></a><a style="--r:0deg"><div><img class="fit" src="web/04-cat-lamp.jpg" alt="Lighting"></div><h3>Lighting</h3><small>31 pieces</small></a><a style="--r:4deg"><div><img class="fit" src="web/07-product-side-table.jpg" alt="Side tables"></div><h3>Side tables</h3><small>12 pieces</small></a><a style="--r:8deg"><div><img class="fit" src="web/06-product-dining-chair.jpg" alt="Dining"></div><h3>Dining</h3><small>27 pieces</small></a></div></section>
+
+<section class="lu"><div class="ghost">stay in</div><div class="intro"><p>Four favourites from this season, each built to order in our workshop.</p><h2>Pieces people</h2><p>Drawn to one scale, so you can see how they sit together.</p></div>
+<div class="line"><article><div class="obj"><div class="box"><img src="web/cut-momo.png" style="height:334px" alt="Momo Swivel Chair"></div></div><div class="dim" style="width:348px">78 CM</div><div class="inf"><h3>Momo Swivel Chair</h3><small>Rust velvet, swivel base</small><div><b>$890</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-ilo.png" style="height:352px" alt="Ilo Dining Chair"></div></div><div class="dim" style="width:256px">52 CM</div><div class="inf"><h3>Ilo Dining Chair</h3><small>Walnut, paper cord</small><div><b>$420</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-tuff.png" style="height:373px" alt="Tuff Side Table"></div></div><div class="dim" style="width:177px">35 CM</div><div class="inf"><h3>Tuff Side Table</h3><small>Unfilled travertine</small><div><b>$360</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-sora.png" style="height:361px" alt="Sora Lounge Chair"></div></div><div class="dim" style="width:384px">84 CM</div><div class="inf"><h3>Sora Lounge Chair</h3><small>Walnut, ivory bouclé</small><div><b>$1,150</b><i>+</i></div></div></article></div>
+<div class="foot1"><span class="lk">View all 112 pieces →</span></div></section>
+<section class="v mt"><div class="hd"><h2>Four materials,<br><em>nothing to hide</em></h2><div><p>We keep the list short so we can know every supplier by name.</p><a class="lk">Visit the workshop →</a></div></div>
+<div class="mg"><img src="web/p2-still.jpg" alt=""><div class="rows"><div class="row"><img src="web/10-swatch-teak.jpg" alt=""><div><h3>Teak</h3><p>Reclaimed and oiled by hand</p></div><div><span class="lab">Central Java</span></div></div><div class="row"><img src="web/11-swatch-linen.jpg" alt=""><div><h3>Linen</h3><p>Stonewashed, softer every year</p></div><div><span class="lab">Portugal</span></div></div><div class="row"><img src="web/12-swatch-boucle.jpg" alt=""><div><h3>Bouclé</h3><p>Dense loop, made for daily use</p></div><div><span class="lab">Italy</span></div></div><div class="row"><img src="web/13-swatch-rattan.jpg" alt=""><div><h3>Rattan</h3><p>Cane woven one strand at a time</p></div><div><span class="lab">Cirebon</span></div></div></div></div></section>
+<section class="v"><div class="hd"><h2>Shop the <em>room</em></h2><div><p>Everything in this living room is ours. Take one piece, or all of it.</p></div></div>
+<div class="rm"><div class="stage"><img class="main" src="web/09-room-living.jpg" alt=""><div class="n open" style="left:26%;top:63%"><button aria-label="Haru Curved Sofa">+</button><div class="pop top"><img src="web/pop-1.jpg" alt=""><div class="pi"><h3>Haru Curved Sofa</h3><small>Olive bouclé, walnut</small><div class="pr1"><b>$1,890</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:52%;top:73%"><button aria-label="Oden Drum Table">+</button><div class="pop top"><img src="web/pop-2.jpg" alt=""><div class="pi"><h3>Oden Drum Table</h3><small>Solid oak</small><div class="pr1"><b>$640</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:68%;top:28%"><button aria-label="Kiln Table Lamp">+</button><div class="pop left"><img src="web/pop-3.jpg" alt=""><div class="pi"><h3>Kiln Table Lamp</h3><small>Terracotta, linen</small><div class="pr1"><b>$210</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:87%;top:65%"><button aria-label="Sena Sling Chair">+</button><div class="pop left"><img src="web/pop-4.jpg" alt=""><div class="pi"><h3>Sena Sling Chair</h3><small>Saddle leather, teak</small><div class="pr1"><b>$980</b><button class="add">Add to cart</button></div></div></div></div></div></div><div class="tot"><span class="lab">Hover or tap a point to see the piece</span><span class="pill">Add the room to cart, $3,720 →</span></div></section>
+<section class="q"><img src="web/p2-reading.jpg" alt=""><blockquote>“We bought the Haru for guests. Now nobody gets up, <em>including us.</em>”</blockquote><cite><span>Nadia R., Lisbon</span><span class="lk">Shop the Haru →</span></cite></section>
+<div class="ft"><div class="top"><h2>Letters for<br><em>slow Sundays</em></h2><div><p style="margin-bottom:44px;opacity:.7">New pieces and workshop notes, once a month.</p><div class="inp"><span>Your email address</span><span>Subscribe →</span></div></div></div>
+<div class="fc"><div style="width:340px;font:400 26px/1.4 'Marcellus',serif">Furniture and home living, made to order in small batches.</div><div><span class="lab">Shop</span>Sofas<br>Chairs<br>Tables<br>Lighting</div><div><span class="lab">Studio</span>Materials<br>Workshop<br>Journal</div><div><span class="lab">Help</span>Delivery<br>Care guide<br>Contact</div></div>
+<svg class="giant" viewBox="0 0 1440 352"><text x="0" y="350" textLength="1440" lengthAdjust="spacingAndGlyphs">MAREN</text></svg><div class="leg"><span>© 2026 Maren Studio</span><span>Privacy · Terms</span><span>Instagram · Pinterest</span></div></div>
+</div>
+<script>const f=()=>{const k=Math.min(1,document.documentElement.clientWidth/1600);page.style.transform=`scale(${k})`;document.body.style.height=page.offsetHeight*k+'px';document.body.style.overflow='hidden auto'};addEventListener('resize',f);addEventListener('load',f);f()</script>
+<script src="motion.js"></script>

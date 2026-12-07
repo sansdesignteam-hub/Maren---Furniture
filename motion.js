@@ -15,20 +15,20 @@ const fly=from=>{if(calm)return;const a=from.getBoundingClientRect(),dot=documen
   const x0=a.left+a.width/2,y0=a.top+a.height/2,dx=t.left+t.width/2-x0,dy=t.top+t.height/2-y0;
   dot.style.left=x0+'px';dot.style.top=y0+'px';
   dot.animate([{translate:'0 0',scale:1},{translate:`${dx*.4}px ${dy*.4-120}px`,scale:1.6},{translate:`${dx}px ${dy}px`,scale:.3}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>dot.remove()};
-const toggle=(btn,on,off)=>{const added=btn.classList.toggle('added');btn.textContent=added?on:off;setCount(added?1:-1);if(added)fly(btn)};
+const toggle=(btn,on,off)=>{const added=btn.classList.toggle('added');(btn.querySelector('.lb')||btn).textContent=added?on:off;setCount(added?1:-1);if(added)fly(btn)};
 
 const pins=$('.n');
 const open=p=>pins.forEach(o=>o.classList.toggle('open',o===p));
 pins.forEach(p=>{
   p.onmouseenter=()=>open(p);
   one(':scope>button',p).onclick=e=>{e.stopPropagation();open(p)};
-  one('.add',p).onclick=e=>{e.stopPropagation();toggle(e.currentTarget,'Added ✓','Add to cart')};
+  one('.add',p).onclick=e=>{e.stopPropagation();toggle(e.currentTarget,'Added','Add')};
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.n'))open(null)});
 $('.buyrow i').forEach(b=>b.onclick=()=>toggle(b,'✓','+'));
 $('.inf i').forEach(b=>b.onclick=()=>toggle(b,'✓','+'));
-const all=one('.tot .pill');
-all.onclick=()=>{pins.forEach((p,i)=>setTimeout(()=>{const b=one('.add',p);if(!b.classList.contains('added')){b.classList.add('added');b.textContent='Added ✓';setCount(1);fly(one(':scope>button',p))}},i*180));all.textContent='Room added ✓'};
+const all=one('.tot .room');
+all.onclick=()=>{pins.forEach((p,i)=>setTimeout(()=>{const b=one('.add',p);if(!b.classList.contains('added')){b.classList.add('added');one('.lb',b).textContent='Added';setCount(1);fly(one(':scope>button',p))}},i*180));one('.lb',all).textContent='Room added'};
 
 document.body.append(bar);
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});

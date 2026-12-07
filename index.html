@@ -68,15 +68,21 @@ nav .cart:hover,nav .cart:focus-visible{background:#FBF3E8;color:#24140B}
 .card:hover .buyrow i{width:128px;background:#A4501F}
 .card:hover .buyrow i:not(.added):after{content:"Add to cart";font-size:13px;font-weight:500;margin-left:8px}
 .card .buyrow i:active{scale:.94}
-/* hero button hover */
-#s>.cta{cursor:pointer;outline:0;transition:box-shadow .4s,translate .35s cubic-bezier(.3,1.5,.4,1)}
-.cta i{position:relative;overflow:hidden;transition:background .35s,scale .35s cubic-bezier(.3,1.5,.4,1)}
-.cta i span,.cta i:before{transition:translate .45s cubic-bezier(.7,0,.2,1)}
-.cta i:before{content:"→";position:absolute;inset:0;display:grid;place-items:center;translate:-100% 0}
-.cta:hover,.cta:focus-visible{box-shadow:0 16px 40px #0d060280}
-.cta:hover i,.cta:focus-visible i{background:#A4501F;scale:1.08}
-.cta:hover i span,.cta:focus-visible i span{translate:46px 0}
-.cta:hover i:before,.cta:focus-visible i:before{translate:3px 0}
+/* button system: one pill, one arrow circle, light or dark */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;border:0;border-radius:99px;padding:8px 8px 8px 28px;font:500 16px/1.2 'Instrument Sans',sans-serif;white-space:nowrap;cursor:pointer;outline:0;transition:box-shadow .4s}
+.btn.light{background:#FBF3E8;color:#24140B}.btn.dark{background:#24140B;color:#FBF3E8}
+.btn i{font-style:normal;position:relative;overflow:hidden;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:background .35s,color .35s}
+.btn.light i{background:#24140B;color:#FBF3E8}.btn.dark i{background:#FBF3E8;color:#24140B}
+.btn i span,.btn i:before{transition:translate .45s cubic-bezier(.7,0,.2,1)}
+.btn i:before{content:"→";position:absolute;inset:0;display:grid;place-items:center;translate:-100% 0}
+.btn:hover,.btn:focus-visible{box-shadow:0 14px 34px #0d060255}
+.btn:hover i,.btn:focus-visible i,.btn.added i{background:#A4501F;color:#fff}
+.btn:hover i span,.btn:focus-visible i span{translate:46px 0}
+.btn:hover i:before,.btn:focus-visible i:before{translate:0 0}
+.btn.sm{padding:5px 5px 5px 20px;gap:14px;font-size:14px}.btn.sm i{width:34px;height:34px}
+/* round add buttons share the same colours */
+#page .buyrow i,#page .inf i{background:#24140B;border:0;color:#FBF3E8}
+#page .inf i:hover,#page .inf i.added,#page .buyrow i.added,#page .card:hover .buyrow i{background:#A4501F;color:#fff}
 
 #page{width:1600px;transform-origin:0 0;background:#F4ECDF;color:#24140B;font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif}
 #page section,.s-foot{position:relative;padding:150px 40px;overflow:hidden}
@@ -148,8 +154,6 @@ small{font-size:14px;opacity:.65;display:block}
 .pop .pi{padding:16px 8px 6px}.pop h3{font-size:23px}
 .pop .pr1{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #24140b26}
 .pop .pr1 b{font:400 24px 'Marcellus',serif}
-.pop .add{border:0;background:#24140B;color:#FBF3E8;border-radius:99px;padding:11px 20px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .3s}
-.pop .add.added{background:#A4501F}
 .tot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
 .tot .pill{background:#24140B;color:#FBF3E8;align-self:center;padding:20px 38px}
 /* quote */
@@ -161,8 +165,8 @@ small{font-size:14px;opacity:.65;display:block}
 .ft{background:#1A0D06;color:#FBF3E8;padding:150px 80px 0;position:relative;overflow:hidden}
 .ft h2{font:400 80px/1 'Marcellus',serif;letter-spacing:-.03em}
 .ft .top{display:grid;grid-template-columns:1fr 560px;align-items:end;padding-bottom:100px;border-bottom:1px solid #fbf3e830}
-.inp{display:flex;justify-content:space-between;border-bottom:1px solid #fbf3e880;padding-bottom:20px;font-size:20px}
-.inp span:first-child{opacity:.55}
+.inp{align-items:center;display:flex;justify-content:space-between;border-bottom:1px solid #fbf3e880;padding-bottom:14px;font-size:20px}
+.inp>span:first-child{opacity:.55}
 .fc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:72px 0 90px;line-height:2.3}
 .fc .lab{display:block;margin-bottom:14px}
 .giant{display:block;width:1440px;height:352px;fill:#FBF3E8;font:400 500px 'Marcellus',serif}
@@ -179,7 +183,7 @@ small{font-size:14px;opacity:.65;display:block}
 <div class="dot"></div><div class="ln"></div>
 <div class="card"><div class="thumb"></div><div style="flex:1;padding:6px 6px 0 0"><b>Haru Curved Sofa</b><small>Olive bouclé, solid walnut</small><div class="buyrow"><span>$1,890</span><i>+</i></div></div></div>
 <p class="desc">A low, generous curve,<br>made to be <em>sunk into.</em></p>
-<div class="cta" tabindex="0">Shop the collection<i><span>→</span></i></div>
+<div class="cta btn light" tabindex="0"><span class="lb">Shop the collection</span><i><span>→</span></i></div>
 <footer><span>Responsibly sourced wood →</span><span>The Haru series →</span><span>Made to order, 6 weeks →</span></footer>
 </main>
 <section class="s-say">We build furniture <i style="background-image:url(web/08-story-craftsman.jpg)"></i> from honest wood<br><i style="background-image:url(web/10-swatch-teak.jpg)"></i> and soft cloth, for rooms<br>where <em>nobody is in a hurry</em> <i style="background-image:url(web/09-room-living.jpg)"></i></section>
@@ -187,13 +191,13 @@ small{font-size:14px;opacity:.65;display:block}
 
 <section class="lu"><div class="ghost">stay in</div><div class="intro"><p>Four favourites from this season, each built to order in our workshop.</p><h2>Pieces people</h2><p>Drawn to one scale, so you can see how they sit together.</p></div>
 <div class="line"><article><div class="obj"><div class="box"><img src="web/cut-momo.png" style="height:334px" alt="Momo Swivel Chair"></div></div><div class="dim" style="width:348px">78 CM</div><div class="inf"><h3>Momo Swivel Chair</h3><small>Rust velvet, swivel base</small><div><b>$890</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-ilo.png" style="height:352px" alt="Ilo Dining Chair"></div></div><div class="dim" style="width:256px">52 CM</div><div class="inf"><h3>Ilo Dining Chair</h3><small>Walnut, paper cord</small><div><b>$420</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-tuff.png" style="height:373px" alt="Tuff Side Table"></div></div><div class="dim" style="width:177px">35 CM</div><div class="inf"><h3>Tuff Side Table</h3><small>Unfilled travertine</small><div><b>$360</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img src="web/cut-sora.png" style="height:361px" alt="Sora Lounge Chair"></div></div><div class="dim" style="width:384px">84 CM</div><div class="inf"><h3>Sora Lounge Chair</h3><small>Walnut, ivory bouclé</small><div><b>$1,150</b><i>+</i></div></div></article></div>
-<div class="foot1"><span class="lk">View all 112 pieces →</span></div></section>
-<section class="v mt"><div class="hd"><h2>Four materials,<br><em>nothing to hide</em></h2><div><p>We keep the list short so we can know every supplier by name.</p><a class="lk">Visit the workshop →</a></div></div>
+<div class="foot1"><span class="btn dark " tabindex="0"><span class="lb">View all 112 pieces</span><i><span>→</span></i></span></div></section>
+<section class="v mt"><div class="hd"><h2>Four materials,<br><em>nothing to hide</em></h2><div><p>We keep the list short so we can know every supplier by name.</p><span class="btn light " tabindex="0"><span class="lb">Visit the workshop</span><i><span>→</span></i></span></div></div>
 <div class="mg"><img src="web/p2-still.jpg" alt=""><div class="rows"><div class="row"><img src="web/10-swatch-teak.jpg" alt=""><div><h3>Teak</h3><p>Reclaimed and oiled by hand</p></div><div><span class="lab">Central Java</span></div></div><div class="row"><img src="web/11-swatch-linen.jpg" alt=""><div><h3>Linen</h3><p>Stonewashed, softer every year</p></div><div><span class="lab">Portugal</span></div></div><div class="row"><img src="web/12-swatch-boucle.jpg" alt=""><div><h3>Bouclé</h3><p>Dense loop, made for daily use</p></div><div><span class="lab">Italy</span></div></div><div class="row"><img src="web/13-swatch-rattan.jpg" alt=""><div><h3>Rattan</h3><p>Cane woven one strand at a time</p></div><div><span class="lab">Cirebon</span></div></div></div></div></section>
 <section class="v"><div class="hd"><h2>Shop the <em>room</em></h2><div><p>Everything in this living room is ours. Take one piece, or all of it.</p></div></div>
-<div class="rm"><div class="stage"><img class="main" src="web/09-room-living.jpg" alt=""><div class="n open" style="left:26%;top:63%"><button aria-label="Haru Curved Sofa">+</button><div class="pop top"><img src="web/pop-1.jpg" alt=""><div class="pi"><h3>Haru Curved Sofa</h3><small>Olive bouclé, walnut</small><div class="pr1"><b>$1,890</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:52%;top:73%"><button aria-label="Oden Drum Table">+</button><div class="pop top"><img src="web/pop-2.jpg" alt=""><div class="pi"><h3>Oden Drum Table</h3><small>Solid oak</small><div class="pr1"><b>$640</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:68%;top:28%"><button aria-label="Kiln Table Lamp">+</button><div class="pop left"><img src="web/pop-3.jpg" alt=""><div class="pi"><h3>Kiln Table Lamp</h3><small>Terracotta, linen</small><div class="pr1"><b>$210</b><button class="add">Add to cart</button></div></div></div></div><div class="n" style="left:87%;top:65%"><button aria-label="Sena Sling Chair">+</button><div class="pop left"><img src="web/pop-4.jpg" alt=""><div class="pi"><h3>Sena Sling Chair</h3><small>Saddle leather, teak</small><div class="pr1"><b>$980</b><button class="add">Add to cart</button></div></div></div></div></div></div><div class="tot"><span class="lab">Hover or tap a point to see the piece</span><span class="pill">Add the room to cart, $3,720 →</span></div></section>
-<section class="q"><img src="web/p2-reading.jpg" alt=""><blockquote>“We bought the Haru for guests. Now nobody gets up, <em>including us.</em>”</blockquote><cite><span>Nadia R., Lisbon</span><span class="lk">Shop the Haru →</span></cite></section>
-<div class="ft"><div class="top"><h2>Letters for<br><em>slow Sundays</em></h2><div><p style="margin-bottom:44px;opacity:.7">New pieces and workshop notes, once a month.</p><div class="inp"><span>Your email address</span><span>Subscribe →</span></div></div></div>
+<div class="rm"><div class="stage"><img class="main" src="web/09-room-living.jpg" alt=""><div class="n open" style="left:26%;top:63%"><button aria-label="Haru Curved Sofa">+</button><div class="pop top"><img src="web/pop-1.jpg" alt=""><div class="pi"><h3>Haru Curved Sofa</h3><small>Olive bouclé, walnut</small><div class="pr1"><b>$1,890</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:52%;top:73%"><button aria-label="Oden Drum Table">+</button><div class="pop top"><img src="web/pop-2.jpg" alt=""><div class="pi"><h3>Oden Drum Table</h3><small>Solid oak</small><div class="pr1"><b>$640</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:68%;top:28%"><button aria-label="Kiln Table Lamp">+</button><div class="pop left"><img src="web/pop-3.jpg" alt=""><div class="pi"><h3>Kiln Table Lamp</h3><small>Terracotta, linen</small><div class="pr1"><b>$210</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:87%;top:65%"><button aria-label="Sena Sling Chair">+</button><div class="pop left"><img src="web/pop-4.jpg" alt=""><div class="pi"><h3>Sena Sling Chair</h3><small>Saddle leather, teak</small><div class="pr1"><b>$980</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div></div></div><div class="tot"><span class="lab">Hover or tap a point to see the piece</span><span class="btn dark room" tabindex="0"><span class="lb">Add the room to cart, $3,720</span><i><span>→</span></i></span></div></section>
+<section class="q"><img src="web/p2-reading.jpg" alt=""><blockquote>“We bought the Haru for guests. Now nobody gets up, <em>including us.</em>”</blockquote><cite><span>Nadia R., Lisbon</span><span class="btn light sm" tabindex="0"><span class="lb">Shop the Haru</span><i><span>→</span></i></span></cite></section>
+<div class="ft"><div class="top"><h2>Letters for<br><em>slow Sundays</em></h2><div><p style="margin-bottom:44px;opacity:.7">New pieces and workshop notes, once a month.</p><div class="inp"><span>Your email address</span><span class="btn light sm" tabindex="0"><span class="lb">Subscribe</span><i><span>→</span></i></span></div></div></div>
 <div class="fc"><div style="width:340px;font:400 26px/1.4 'Marcellus',serif">Furniture and home living, made to order in small batches.</div><div><span class="lab">Shop</span>Sofas<br>Chairs<br>Tables<br>Lighting</div><div><span class="lab">Studio</span>Materials<br>Workshop<br>Journal</div><div><span class="lab">Help</span>Delivery<br>Care guide<br>Contact</div></div>
 <svg class="giant" viewBox="0 0 1440 352"><text x="0" y="350" textLength="1440" lengthAdjust="spacingAndGlyphs">MAREN</text></svg><div class="sb"><div><p class="sbt"><a href="https://sansbrothers.com" target="_blank" rel="noopener">©MAREN × SANS BROTHERS</a></p><p>A concept project by <a href="https://sansbrothers.com" target="_blank" rel="noopener"><u>Sans Brothers.</u></a></p><p class="dim2">Maren is a concept project and is not for sale. Product images are AI-generated. All product data is simulated.</p></div><div><p class="dim2">Business enquiry</p><p><a href="mailto:hello@sansbrothers.com">hello@sansbrothers.com</a></p><p class="dim2" style="margin-top:28px">Follow Sans Brothers</p><p class="so"><a href="https://dribbble.com/sansbrothers" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net/sansbrothers" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/hellosansbrothers/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/hello-sans-brothers/" target="_blank" rel="noopener">LinkedIn</a></p></div></div></div>
 </div>

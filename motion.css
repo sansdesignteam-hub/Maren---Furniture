@@ -3,8 +3,7 @@
 .bar2 a{color:inherit;text-decoration:none;opacity:.8}.bar2 b{background:#FBF3E8;color:#24140b;border-radius:99px;padding:6px 14px}
 @media(max-width:700px){.bar2 a{display:none}}
 .fly{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;background:#C8662C;z-index:20;pointer-events:none}
-.inf i,.tot .pill{cursor:pointer;transition:background .3s,color .3s,translate .35s cubic-bezier(.3,1.5,.4,1)}
-.inf i:hover,.inf i.added{background:#24140b;color:#FBF3E8}
+.inf i{cursor:pointer;transition:background .3s,color .3s}
 @media (prefers-reduced-motion:no-preference){
 /* curtain */
 .curtain{position:fixed;inset:0;z-index:30;background:#1a0d06;display:grid;place-items:center;color:#FBF3E8;font:400 clamp(60px,9vw,150px)/1.2 'Marcellus',serif;animation:lift 1s 1.35s cubic-bezier(.8,0,.15,1) forwards}
@@ -27,7 +26,7 @@
 .rv.in{opacity:1;translate:0 0;filter:none}
 /* hero to section 2 */
 #s:after{content:"";position:absolute;inset:0;z-index:7;background:#140a04;opacity:var(--dim,0);pointer-events:none}
-#page .s-say{z-index:8;background:#F4ECDF;margin-top:-80px;border-radius:80px 80px 0 0;box-shadow:0 -36px 60px -24px #0d060266}
+#page .s-say{z-index:8;background:#F4ECDF;border-radius:80px 80px 0 0;box-shadow:0 -36px 60px -24px #0d060266}
 /* statement */
 .s-say .w{opacity:.12;display:inline-block;translate:0 14px;transition:opacity .4s,translate .6s}.s-say .w.lit{opacity:1;translate:0 0}
 .s-say i{width:0!important;margin:0!important;transition:width .9s cubic-bezier(.3,1.4,.4,1),margin .9s}

@@ -29,7 +29,7 @@ h1{left:0;width:1600px;top:188px;text-align:center;font:400 372px/1 'Marcellus',
 .big{left:0;top:0;width:1600px;height:1200px;fill:#FBF3E8;font:400 280px 'Marcellus',serif}
 .kick{left:318px;top:132px;font-size:104px}
 /* glowing hotspot */
-.dot{background:#FFF6E4;box-shadow:0 0 0 7px #ffd9964d,0 0 18px 6px #ffcf80cc,0 0 46px 18px #ffb54766;cursor:pointer}
+.dot{pointer-events:none;background:#FFF6E4;box-shadow:0 0 0 7px #ffd9964d,0 0 18px 6px #ffcf80cc,0 0 46px 18px #ffb54766;cursor:pointer}
 .dot:before,.dot:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #FFE3B0;opacity:0}
 .ln{background:linear-gradient(90deg,#FFE3B0,#fff6)}
 .buyrow i{cursor:pointer;transition:background .3s,scale .2s}.buyrow i.added{background:#A4501F}
@@ -39,7 +39,6 @@ h1{left:0;width:1600px;top:188px;text-align:center;font:400 372px/1 'Marcellus',
 @keyframes glow{50%{box-shadow:0 0 0 10px #ffd99630,0 0 30px 12px #ffcf80,0 0 80px 34px #ffb54780}}
 @keyframes ring{0%{opacity:1;scale:1}100%{opacity:0;scale:4}}
 }
-#s:has(.dot:hover) .card{box-shadow:0 0 0 3px #FFE3B0,0 20px 60px #ffb54766}.card{transition:box-shadow .35s}
 /* nav hover */
 #s>nav{z-index:6}
 nav .logo{cursor:pointer;transition:color .3s}
@@ -59,6 +58,16 @@ nav .cart:hover,nav .cart:focus-visible{background:#FBF3E8;color:#24140B}
 .has:hover .dd,.has:focus-within .dd{opacity:1;visibility:visible;translate:0 0}
 .dd a{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:11px;transition:background .25s,padding .3s}
 .dd a:hover{background:#24140B;color:#FBF3E8;padding-left:20px}.dd small{font-size:13px;color:inherit;opacity:.55}
+/* product card hover */
+#s>.card{z-index:4;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.4,.4,1),box-shadow .4s,background .3s}
+#s>.card:hover,#s>.card:focus-within{transform:translateY(-12px) scale(1.03);background:#FFF9F0;box-shadow:0 0 0 1.5px #E8BC8F,0 34px 70px #0d0602a6}
+.card .thumb{transition:background-size .7s cubic-bezier(.2,.7,.2,1),background-color .4s}
+.card:hover .thumb{background-size:127%;background-color:#E3D3BC}
+.card b{transition:color .3s}.card:hover b{color:#A4501F}
+.card .buyrow i{width:34px;overflow:hidden;white-space:nowrap;border-radius:99px;display:flex;justify-content:center;align-items:center;font-size:19px;transition:width .45s cubic-bezier(.3,1.4,.4,1),background .3s,scale .2s}
+.card:hover .buyrow i{width:128px;background:#A4501F}
+.card:hover .buyrow i:not(.added):after{content:"Add to cart";font-size:13px;font-weight:500;margin-left:8px}
+.card .buyrow i:active{scale:.94}
 
 #page{width:1600px;transform-origin:0 0;background:#F4ECDF;color:#24140B;font:400 16px/1.55 'Instrument Sans',system-ui,sans-serif}
 #page section,.s-foot{position:relative;padding:150px 40px;overflow:hidden}

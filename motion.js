@@ -43,7 +43,6 @@ $('a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();sheet.classList.remove(
 if(small.matches)open(null);
 new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)}).observe(one('.rm'));
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
-const css=document.createElement('link');css.rel='stylesheet';css.href='motion.css';document.head.append(css);
 if(calm)return;
 
 /* ---------- intro curtain ---------- */

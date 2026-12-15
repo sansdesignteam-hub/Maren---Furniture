@@ -2,7 +2,6 @@
 const $=(s,r=document)=>[...r.querySelectorAll(s)], one=(s,r=document)=>r.querySelector(s);
 const make=(cls,html,tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;document.body.append(e);return e};
 const money=n=>'$'+n.toLocaleString('en-US'), num=t=>+t.replace(/[^\d]/g,'');
-const css=document.createElement('link');css.rel='stylesheet';css.href='interact.css';document.head.append(css);
 
 /* ---------- cart drawer: its contents are simply every "added" button on the page ---------- */
 const products=new Map();

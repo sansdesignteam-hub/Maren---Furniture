@@ -25,9 +25,9 @@
 .paused .dot,.paused .dot:before,.paused .dot:after,.paused .n>button{animation-play-state:paused!important}
 #page .s-say{z-index:8;background:#F4ECDF;border-radius:80px 80px 0 0;box-shadow:0 -36px 60px -24px #0d060266}
 /* statement */
-.s-say .w{opacity:.12;display:inline-block;translate:0 14px;transition:opacity .4s,translate .6s}.s-say .w.lit{opacity:1;translate:0 0}
-.s-say i{width:0!important;margin:0!important;transition:width .9s cubic-bezier(.3,1.4,.4,1),margin .9s}
-.s-say i.lit{width:178px!important;margin:0 6px!important}
+/* words and photo pills keep their final size, so the lines never reflow; scroll scrubs them in */
+.s-say .w{display:inline-block;opacity:.14;translate:0 .3em}
+.s-say i{clip-path:inset(0 50% round 99px);scale:.8;background-size:140%!important}
 /* categories */
 .arc a{cursor:pointer;transition:translate .5s cubic-bezier(.3,1.5,.4,1)}.arc a:hover{translate:0 -28px}
 .arc img{transition:scale .9s cubic-bezier(.2,.7,.2,1),rotate .9s}.arc a:hover img{scale:1.12;rotate:-2deg}

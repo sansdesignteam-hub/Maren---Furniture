@@ -125,12 +125,12 @@ const cards=$('.arc a'), big=one('#s .big'), kick=one('#s .kick'), layers=$('#s 
   stage=one('.stage'), quote=one('.q>img'), arc=one('.arc');
 const hero=one('#s'), next=one('.s-say'), foot=one('.ft');
 const dimmer=document.createElement('div');dimmer.className='dimmer';hero.append(dimmer);
-const box=new Map(); let vh=innerHeight, k=1, m=false, last=-1;
+const box=new Map(); let vh=innerHeight, k=1, m=false, last=-1, lastSay=-1;
 const measure=()=>{vh=innerHeight;m=small.matches;k=m?1:document.documentElement.clientWidth/1600;
   [say,arc,ghost.parentElement,stage.parentElement,quote.parentElement,foot].forEach(el=>{const r=el.getBoundingClientRect();box.set(el,{top:r.top+scrollY,h:r.height})});
   box.set(hero,{h:hero.offsetHeight*k});
   if(m){[hero,big,kick,ghost,stage,quote,next,dimmer,...layers,...cards].forEach(el=>{el.style.translate=el.style.scale=el.style.transform='';el.style.opacity='';el.style.borderRadius=''})}
-  lenis?.resize();last=-1};
+  lenis?.resize();last=-1;lastSay=-1};
 const update=sy=>{
   const top=el=>box.get(el).top-sy, prog=el=>clamp((vh-top(el))/(vh+box.get(el).h)), enter=(el,span)=>clamp((vh-top(el))/(vh*span));
   const y=sy/k;
@@ -142,8 +142,11 @@ const update=sy=>{
     big.style.translate=`0 ${Math.min(y*.46,330)}px`;
     kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);
   }
-  const p=clamp((vh*.9-top(say))/(vh*.55));
-  parts.forEach((w,i)=>w.classList.toggle('lit',i<p*parts.length));
+  const sb=box.get(say), p=clamp((vh*.82-top(say))/(vh*.45+sb.h*.35)), n=parts.length, soft=4;
+  if(p!==lastSay){lastSay=p;
+    parts.forEach((el,i)=>{const t=out(clamp((p*(n+soft)-i)/soft)), q=Math.round(t*1000);if(el._t===q)return;el._t=q;
+      if(el.tagName==='I'){el.style.clipPath=`inset(0 ${((1-t)*50).toFixed(2)}% round 99px)`;el.style.scale=(.8+.2*t).toFixed(3);el.style.backgroundSize=(140-40*t).toFixed(1)+'%'}
+      else{el.style.opacity=(.14+.86*t).toFixed(3);el.style.translate=`0 ${((1-t)*.3).toFixed(3)}em`}})}
   if(!m){
     const e=out(enter(arc,.75));
     cards.forEach((a,i)=>{a.style.transform=`translate3d(${(2-i)*300*(1-e)}px,${[90,24,0,24,90][i]*e+140*(1-e)}px,0) rotate(${(i-2)*(4*e-9*(1-e))}deg) scale(${.82+.18*e})`;a.style.zIndex=3-Math.abs(i-2)});

@@ -6,7 +6,7 @@ const money=n=>'$'+n.toLocaleString('en-US'), num=t=>+t.replace(/[^\d]/g,'');
 /* ---------- cart drawer: its contents are simply every "added" button on the page ---------- */
 const products=new Map();
 const reg=(btn,name,price,img)=>{if(btn)products.set(btn,{name,price:num(price),img})};
-reg(one('#s .buyrow i'),'Haru Curved Sofa','$1,890','web/hero-sofa.png');
+reg(one('#s .buyrow i'),'Haru Curved Sofa','$1,890','web/hero-sofa.webp');
 $('.lu article').forEach(a=>reg(one('.inf i',a),one('h3',a).textContent,one('.inf b',a).textContent,one('.box img',a).getAttribute('src')));
 $('.n').forEach(p=>reg(one('.add',p),one('h3',p).textContent,one('.pr1 b',p).textContent,one('.pop img',p).getAttribute('src')));
 
@@ -32,10 +32,11 @@ const draw=()=>{
 const watch=new MutationObserver(()=>{draw();label()});
 products.forEach((p,b)=>watch.observe(b,{attributes:true,attributeFilter:['class']}));
 
-const shut=()=>{srch.classList.remove('on');cart.classList.remove('on');view.classList.remove('on');veil.classList.remove('on')};
-const show=el=>{shut();el.classList.add('on');veil.classList.add('on');setTimeout(()=>one('.x',el).focus(),60)};
+let back=null;
+const shut=()=>{if(veil.classList.contains('on')){window.lenis?.start();document.documentElement.style.overflow='';back?.focus?.({preventScroll:true});back=null}srch.classList.remove('on');cart.classList.remove('on');view.classList.remove('on');veil.classList.remove('on')};
+const show=el=>{const from=back||document.activeElement;back=null;shut();back=from;window.lenis?.stop();document.documentElement.style.overflow='hidden';el.classList.add('on');veil.classList.add('on');setTimeout(()=>one('.x',el).focus(),60)};
 veil.onclick=e=>{e.stopPropagation();shut()};
-[cart,view,srch].forEach(el=>{el.addEventListener('click',e=>e.stopPropagation());one('.x',el).onclick=shut});
+[cart,view,srch].forEach(el=>{el.setAttribute('data-lenis-prevent','');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.addEventListener('click',e=>e.stopPropagation());one('.x',el).onclick=shut});
 addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 $('#s nav .cart,.bar2 b').forEach(c=>{c.style.cursor='pointer';c.addEventListener('click',()=>show(cart))});
 one('.pay',cart).onclick=e=>{e.target.textContent='Concept only, nothing is sold';setTimeout(()=>e.target.textContent='Checkout',2200)};
@@ -62,11 +63,11 @@ const pulse=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth;
 const kbd=el=>{if(!el.matches('button,input')&&!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');if(!el.matches('button,input,a[href]'))el.setAttribute('role','button');
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})};
 const arcs=$('.arc a'), arts=$('.lu article'), pins=$('.n');
-const go=(el,block='start',inline='nearest')=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block,inline});
+const go=(el,block)=>window.marenScroll(el,block==='center');
 const toPiece=i=>{go(one('.lu'));setTimeout(()=>pulse(one('.obj',arts[i])),650)};
 const toPin=i=>{go(one('.rm'),'center');setTimeout(()=>{const b=one(':scope>button',pins[i]);b.click();pulse(b)},900)};
-const toArc=i=>{go(one('.s-cat'),'center');setTimeout(()=>{arcs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});pulse(one('div',arcs[i]))},650)};
-const toHero=()=>{scrollTo({top:0,behavior:'smooth'});setTimeout(()=>pulse(one('#s .card')),600)};
+const toArc=i=>{go(one('.s-cat'),'center');setTimeout(()=>{const row=arcs[i].parentElement;if(row.scrollWidth>row.clientWidth+4&&matchMedia('(max-width:1023px)').matches)row.scrollTo({left:arcs[i].offsetLeft-(row.clientWidth-arcs[i].offsetWidth)/2,behavior:'smooth'});pulse(one('div',arcs[i]))},650)};
+const toHero=()=>{window.marenScroll(0);setTimeout(()=>pulse(one('#s .card')),600)};
 const routes={sofas:toHero,lounge:()=>toArc(0),chairs:()=>toArc(0),tables:()=>toArc(3),lighting:()=>toArc(2),living:()=>go(one('.rm'),'center'),dining:()=>toArc(4),
   bedroom:()=>say('Bedroom is not part of this concept yet.'),study:()=>say('Study is not part of this concept yet.'),
   materials:()=>go(one('.mt')),workshop:()=>go(one('.mt')),journal:()=>say('The journal is not part of this concept.'),
@@ -100,6 +101,10 @@ const card=one('#s .card'),hit=document.createElement('div');hit.className='doth
 hit.onmouseenter=()=>card.classList.add('hl');hit.onmouseleave=()=>card.classList.remove('hl');
 hit.onclick=()=>openQuick(one('#s .buyrow i'));hit.setAttribute('role','button');hit.setAttribute('aria-label','View the Haru Curved Sofa');hit.tabIndex=0;kbd(hit);
 card.addEventListener('click',e=>{if(!e.target.closest('.buyrow i'))openQuick(one('#s .buyrow i'))});
+
+/* the three lines under the hero */
+const heroLinks=[()=>go(one('.mt')),()=>openQuick(one('#s .buyrow i')),()=>go(one('.rm'),'center')];
+$('#s footer span').forEach((el,i)=>route(el,heroLinks[i]));
 
 /* search */
 const input=one('input',srch), list=one('ul',srch), cats={};

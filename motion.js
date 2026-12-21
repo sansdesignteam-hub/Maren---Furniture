@@ -3,6 +3,12 @@ const $=(s,r=document)=>[...r.querySelectorAll(s)], one=(s,r=document)=>r.queryS
 const clamp=v=>Math.max(0,Math.min(1,v)), out=t=>1-Math.pow(1-t,3);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const lenis=!calm&&window.Lenis?new Lenis({lerp:.11}):null;
+window.lenis=lenis;
+window.marenScroll=(el,center)=>{
+  const top=el===0?0:el.getBoundingClientRect().top+scrollY-(center?Math.max(0,(innerHeight-el.getBoundingClientRect().height)/2):0);
+  lenis?lenis.scrollTo(top,{duration:1.2,force:true}):scrollTo({top,behavior:calm?'auto':'smooth'})};
+
 /* ---------- popups and cart (always on) ---------- */
 const bar=document.createElement('div');bar.className='bar2';
 bar.innerHTML='<strong>maren</strong><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><b>Cart (<span>0</span>)</b>';
@@ -33,23 +39,53 @@ all.onclick=()=>{pins.forEach((p,i)=>setTimeout(()=>{const b=one('.add',p);if(!b
 document.body.append(bar);
 const small=matchMedia('(max-width:1023px)');
 const sheet=document.createElement('div');sheet.className='sheet';
+sheet.setAttribute('data-lenis-prevent','');
 sheet.innerHTML='<button aria-label="Close menu">×</button><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><a href=".ft">Contact</a>';
 document.body.append(sheet);
 const menu=one('#s nav .menu');
-menu.onclick=()=>{if(small.matches)sheet.classList.add('on')};
-one('button',sheet).onclick=()=>sheet.classList.remove('on');
-$('a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();sheet.classList.remove('on');one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+const closeSheet=back=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');lenis?.start();document.documentElement.style.overflow='';if(back)menu.focus()};
+menu.onclick=()=>{if(!small.matches)return;sheet.classList.add('on');lenis?.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>one('button',sheet).focus(),60)};
+one('button',sheet).onclick=()=>closeSheet(true);
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet(true);open(null)}});
+$('a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();closeSheet();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
 /* on small screens the popup is a bottom sheet: start closed, close once the room is gone */
 if(small.matches)open(null);
 new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)}).observe(one('.rm'));
-$('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();one(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+$('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
 if(calm)return;
 
-/* ---------- intro curtain ---------- */
+/* ---------- intro: the wordmark flies into the navigation while the hero builds behind it ---------- */
 open(null);
-const curtain=document.createElement('div');curtain.className='curtain';
-curtain.innerHTML='<div>'+[...'maren'].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')+'</div>';
-if(scrollY<50){document.body.append(curtain);document.documentElement.classList.add('intro');setTimeout(()=>curtain.remove(),2600)}
+if(scrollY<50){
+  const root=document.documentElement, logo=one('#s .logo'), ease='cubic-bezier(.16,.8,.2,1)';
+  const curtain=document.createElement('div');curtain.className='curtain';curtain.setAttribute('aria-hidden','true');
+  curtain.innerHTML='<i></i><div class="mark">'+['maren','studio'].map((w,r)=>`<span class="row2">${[...w].map((c,i)=>`<b style="--i:${i+r*3}">${c}</b>`).join('')}</span>`).join('')+'</div>';
+  document.body.append(curtain);root.classList.add('intro');lenis?.stop();
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const ready=Promise.all([...$('#s .bg,#s .front').map(i=>i.decode().catch(()=>0)),document.fonts.ready]);
+  let done=false; const anims=[];
+  const finish=()=>{if(done)return;done=true;anims.forEach(x=>x.finish());curtain.remove();root.classList.remove('intro');lenis?.start()};
+  curtain.onclick=()=>{root.classList.remove('intro');finish()};
+  Promise.all([Promise.race([ready,wait(2200)]),wait(1000)]).then(()=>{
+    if(done)return;
+    const mark=one('.mark',curtain), from=mark.getBoundingClientRect(), to=logo.getBoundingClientRect();
+    const k=to.width/from.width, dx=to.left+to.width/2-from.left-from.width/2, dy=to.top+to.height/2-from.top-from.height/2;
+    const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
+    go(mark,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],1100,0,'cubic-bezier(.76,0,.2,1)');
+    go(one('i',curtain),[{opacity:1},{opacity:0}],900,200,'ease-in-out');
+    $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.14)'},{transform:'none'}],1900));
+    go(one('#s .big text'),[{opacity:0,translate:'0 240px'},{opacity:1,translate:'0 0'}],1300,300);
+    go(one('#s .kick'),[{opacity:0},{opacity:1}],900,620);
+    const rise=[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}];
+    $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,900,750+i*90));
+    $('#s nav .menu,#s nav>div').forEach(el=>go(el,[{opacity:0},{opacity:1}],700,900));
+    root.classList.remove('intro');
+    /* hand over to the real logo the moment the wordmark lands */
+    logo.style.visibility='hidden';
+    setTimeout(()=>{logo.style.visibility='';curtain.remove();lenis?.start()},1110);
+    setTimeout(()=>{done=true;anims.forEach(x=>x.cancel())},2300);
+  });
+}
 
 /* ---------- headline line masks ---------- */
 $('.v h2,.ft h2,.lu h2').forEach(h=>{h.classList.add('lines');h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map((l,i)=>`<span class="ln1"><span style="--i:${i}">${l}</span></span>`).join('')});
@@ -77,52 +113,55 @@ const letters=$('span',ghost);
 /* materials: hovering a row swaps the big photo */
 const photo=one('.mg>img'), frame=document.createElement('div');frame.className='frame';photo.replaceWith(frame);frame.append(photo);
 const swap=document.createElement('img');swap.className='swap';frame.append(swap);io.observe(one('.mg'));
-$('.row').forEach(r=>{r.onmouseenter=()=>{swap.src=one('img',r).src;frame.classList.add('alt')};r.onmouseleave=()=>frame.classList.remove('alt')});
+$('.row').forEach(r=>{const show=()=>{swap.src=one('img',r).src;frame.classList.add('alt')};r.tabIndex=0;r.onmouseenter=r.onfocus=r.onclick=show;r.onmouseleave=r.onblur=()=>frame.classList.remove('alt')});
 
 /* furniture leans toward the cursor */
 $('.lu article').forEach(a=>{const img=one('.box img',a);
   a.onmousemove=e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;img.style.rotate=x*5+'deg';img.style.scale=1.06};
   a.onmouseleave=()=>{img.style.rotate='';img.style.scale=''}});
 
-/* ---------- scroll-linked motion, eased ---------- */
+/* ---------- scroll-linked motion: Lenis smooths, everything reads the same value ---------- */
 const cards=$('.arc a'), big=one('#s .big'), kick=one('#s .kick'), layers=$('#s .bg,#s .front'),
-  stage=one('.stage'), quote=one('.q>img'), growers=$('.mt,.q'), arc=one('.arc');
-const hero=one('#s'), next=one('.s-say');
-const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
-const enter=(el,span)=>clamp((innerHeight-el.getBoundingClientRect().top)/(innerHeight*span));
-let cur=scrollY, pinned=false;
-const tick=()=>{
-  cur+=(scrollY-cur)*.11; if(Math.abs(scrollY-cur)<.5)cur=scrollY;
-  const m=small.matches, k=m?1:document.documentElement.clientWidth/1600, y=cur/k;
-  const raw=scrollY/k;
-  if(!m){
-  const h=clamp(raw/1200);
-  /* section 2 glides over a slower, dimming hero */
-  hero.style.translate=`0 ${Math.min(raw,1200)*.45}px`;
-  hero.style.setProperty('--dim',(h*.75).toFixed(3));
-  next.style.borderRadius=`${80*(1-clamp((raw-700)/500))}px ${80*(1-clamp((raw-700)/500))}px 0 0`;
-  layers.forEach(l=>l.style.scale=1+Math.min(y,1200)*.00009);
-  big.style.translate=`0 ${Math.min(y*.46,330)}px`;
-  kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);
+  stage=one('.stage'), quote=one('.q>img'), arc=one('.arc');
+const hero=one('#s'), next=one('.s-say'), foot=one('.ft');
+const dimmer=document.createElement('div');dimmer.className='dimmer';hero.append(dimmer);
+const box=new Map(); let vh=innerHeight, k=1, m=false, last=-1;
+const measure=()=>{vh=innerHeight;m=small.matches;k=m?1:document.documentElement.clientWidth/1600;
+  [say,arc,ghost.parentElement,stage.parentElement,quote.parentElement,foot].forEach(el=>{const r=el.getBoundingClientRect();box.set(el,{top:r.top+scrollY,h:r.height})});
+  box.set(hero,{h:hero.offsetHeight*k});
+  if(m){[hero,big,kick,ghost,stage,quote,next,dimmer,...layers,...cards].forEach(el=>{el.style.translate=el.style.scale=el.style.transform='';el.style.opacity='';el.style.borderRadius=''})}
+  lenis?.resize();last=-1};
+const update=sy=>{
+  const top=el=>box.get(el).top-sy, prog=el=>clamp((vh-top(el))/(vh+box.get(el).h)), enter=(el,span)=>clamp((vh-top(el))/(vh*span));
+  const y=sy/k;
+  if(!m&&y<1700){
+    hero.style.translate=`0 ${Math.min(y,1200)*.45}px`;
+    dimmer.style.opacity=(clamp(y/1200)*.75).toFixed(3);
+    const rad=80*(1-clamp((y-700)/500));next.style.borderRadius=`${rad}px ${rad}px 0 0`;
+    layers.forEach(l=>l.style.scale=1+Math.min(y,1200)*.00009);
+    big.style.translate=`0 ${Math.min(y*.46,330)}px`;
+    kick.style.translate=`${-y*.35}px ${Math.min(y*.2,150)}px`;kick.style.opacity=clamp(1-y/560);
   }
-  const p=clamp((innerHeight*.9-say.getBoundingClientRect().top)/(innerHeight*.55));
-  parts.forEach((s,i)=>s.classList.toggle('lit',i<p*parts.length));
+  const p=clamp((vh*.9-top(say))/(vh*.55));
+  parts.forEach((w,i)=>w.classList.toggle('lit',i<p*parts.length));
   if(!m){
-  const e=out(enter(arc,.75));
-  cards.forEach((a,i)=>{a.style.transform=`translate(${(2-i)*300*(1-e)}px,${[90,24,0,24,90][i]*e+140*(1-e)}px) rotate(${(i-2)*(4*e-9*(1-e))}deg) scale(${.82+.18*e})`;a.style.zIndex=3-Math.abs(i-2)});
+    const e=out(enter(arc,.75));
+    cards.forEach((a,i)=>{a.style.transform=`translate3d(${(2-i)*300*(1-e)}px,${[90,24,0,24,90][i]*e+140*(1-e)}px,0) rotate(${(i-2)*(4*e-9*(1-e))}deg) scale(${.82+.18*e})`;a.style.zIndex=3-Math.abs(i-2)});
+    ghost.style.translate=`${(prog(ghost.parentElement)-.5)*-200}px 0`;
+    stage.style.scale=1.18-.18*out(enter(stage.parentElement,1));
+    quote.style.scale=1.14;quote.style.translate=`0 ${(prog(quote.parentElement)-.5)*120}px`;
   }
   const g=enter(ghost.parentElement,.9);
-  letters.forEach((s,i)=>{const t=out(clamp(g*1.8-i*.11));s.style.translate=`0 ${(1-t)*260}px`;s.style.rotate=`${(1-t)*14}deg`;s.style.opacity=t});
-  if(!m){
-  ghost.style.translate=`${(prog(ghost.parentElement)-.5)*-200}px 0`;
-  growers.forEach(s=>{const t=out(enter(s,.8));s.style.clipPath=t>.999?'none':`inset(0 ${(1-t)*110}px round ${(1-t)*70}px)`});
-  stage.style.scale=1.18-.18*out(enter(stage.parentElement,1));
-  quote.style.scale=1.14;quote.style.translate=`0 ${(prog(quote.parentElement)-.5)*120}px`;
-  }else{growers.forEach(g=>g.style.clipPath='');}
-  bar.classList.toggle('on',y>(m?hero.offsetHeight:1100)&&one('.ft').getBoundingClientRect().top>90);
-  requestAnimationFrame(tick);
+  letters.forEach((l,i)=>{const t=out(clamp(g*1.8-i*.11));l.style.translate=`0 ${(1-t)*260}px`;l.style.rotate=`${(1-t)*14}deg`;l.style.opacity=t});
+  bar.classList.toggle('on',sy>(m?box.get(hero).h:1100*k)&&top(foot)>90);
 };
-tick();
+const tick=time=>{lenis?.raf(time);const sy=scrollY;if(sy!==last){last=sy;update(sy)}requestAnimationFrame(tick)};
+addEventListener('resize',()=>requestAnimationFrame(measure));addEventListener('load',measure);
+new ResizeObserver(()=>requestAnimationFrame(measure)).observe(document.body);
+measure();requestAnimationFrame(tick);
+/* looping glows only run while they are on screen */
+const idle=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+[hero,one('.rm')].forEach(el=>idle.observe(el));
 /* open the first popup once the room is on screen */
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!small.matches){setTimeout(()=>{if(!pins.some(p=>p.classList.contains('open')))open(pins[0])},900);o.disconnect()}},{threshold:.6}).observe(one('.rm'));
 })();

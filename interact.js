@@ -125,14 +125,14 @@ mail.addEventListener('keydown',e=>{if(e.key==='Enter')sub.click()});
 
 /* ---------- room: drag from daylight to lamplight ---------- */
 const stage=one('.stage'), main=one('.main',stage);
-const night=document.createElement('div');night.className='night';const glow=document.createElement('div');glow.className='glow';
-main.after(night,glow);
+/* a real evening photo of the same room fades in over the daylight one */
+const night=document.createElement('img');night.className='night';night.src='web/09-room-night.webp';night.alt='';night.decoding='async';night.loading='lazy';
+main.after(night);
 const dial=document.createElement('label');dial.className='dial';
 dial.innerHTML='<span>Daylight</span><input type="range" min="0" max="100" value="0" aria-label="Time of day"><span>Evening</span>';
 one('.rm').after(dial);
 const range=one('input',dial);
 const light=()=>{const t=range.value/100;
-  main.style.filter=`brightness(${1-.3*t}) saturate(${1-.12*t}) sepia(${.22*t})`;
-  night.style.opacity=t*.6;glow.style.opacity=t;range.style.setProperty('--p',range.value+'%')};
+  night.style.opacity=t.toFixed(3);range.style.setProperty('--p',range.value+'%')};
 range.oninput=light;light();
 })();

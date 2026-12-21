@@ -46,3 +46,5 @@ html #page .n>button{font-size:0!important}
 #page .box img{width:auto}
 #page .stage>.main,#page .mg img{height:auto}
 #page .frame img{height:100%}
+/* hero card caption keeps 4.5:1 on the cream card */
+#page #s .card small{opacity:1;color:#5c5047}

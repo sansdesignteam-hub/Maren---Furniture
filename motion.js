@@ -89,7 +89,7 @@ if(scrollY<50){
     go(one('.bot',curtain),[{transform:'none'},{transform:'translateY(101%)'}],1150,120,door);
     go(mark,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],1150,120,door);
     $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.16)'},{transform:'none'}],2000,120));
-    go(one('#s .big text'),[{opacity:0,translate:'0 240px'},{opacity:1,translate:'0 0'}],1300,520);
+    go(one('#s .big text'),[{translate:'0 240px'},{translate:'0 0'}],1300,520);
     go(one('#s .kick'),[{opacity:0},{opacity:1}],900,820);
     const rise=[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}];
     $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,900,950+i*90));
@@ -126,8 +126,8 @@ const letters=$('span',ghost);
 
 /* materials: hovering a row swaps the big photo */
 const photo=one('.mg>img'), frame=document.createElement('div');frame.className='frame';photo.replaceWith(frame);frame.append(photo);
-const swap=document.createElement('img');swap.className='swap';frame.append(swap);io.observe(one('.mg'));
-$('.row').forEach(r=>{const show=()=>{swap.src=one('img',r).src;frame.classList.add('alt')};r.tabIndex=0;r.onmouseenter=r.onfocus=r.onclick=show;r.onmouseleave=r.onblur=()=>frame.classList.remove('alt')});
+const swap=document.createElement('img');swap.className='swap';swap.alt='';frame.append(swap);io.observe(one('.mg'));
+$('.row').forEach(r=>{const show=()=>{const im=one('img',r);swap.src=im.dataset.full||im.src;frame.classList.add('alt')};r.tabIndex=0;r.onmouseenter=r.onfocus=r.onclick=show;r.onmouseleave=r.onblur=()=>frame.classList.remove('alt')});
 
 /* furniture leans toward the cursor */
 $('.lu article').forEach(a=>{const img=one('.box img',a);
@@ -160,7 +160,7 @@ const update=sy=>{
   if(p!==lastSay){lastSay=p;
     parts.forEach((el,i)=>{const t=out(clamp((p*(n+soft)-i)/soft)), q=Math.round(t*1000);if(el._t===q)return;el._t=q;
       if(el.tagName==='I'){el.style.clipPath=`inset(0 ${((1-t)*50).toFixed(2)}% round 99px)`;el.style.scale=(.8+.2*t).toFixed(3);el.style.backgroundSize=(140-40*t).toFixed(1)+'%'}
-      else{el.style.opacity=(.14+.86*t).toFixed(3);el.style.translate=`0 ${((1-t)*.3).toFixed(3)}em`}})}
+      else{el.style.clipPath=`inset(-20% -6% ${((1-t)*120).toFixed(1)}% -6%)`;el.style.translate=`0 ${((1-t)*.35).toFixed(3)}em`}})}
   if(!m){
     const e=out(enter(arc,.75));
     cards.forEach((a,i)=>{a.style.transform=`translate3d(${(2-i)*300*(1-e)}px,${[90,24,0,24,90][i]*e+140*(1-e)}px,0) rotate(${(i-2)*(4*e-9*(1-e))}deg) scale(${.82+.18*e})`;a.style.zIndex=3-Math.abs(i-2)});

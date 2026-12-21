@@ -94,7 +94,7 @@ $('.fc>div:nth-child(n+2)').forEach(col=>{const head=one('.lab',col);const names
   [...col.childNodes].forEach(n=>{if(n!==head)n.remove()});
   names.forEach(t=>{const a=document.createElement('a');a.className='fl';a.href='#';a.textContent=t;route(a,routes[key(t)]||routes.help);col.append(a)})});
 /* every circular + and pill is reachable by keyboard */
-$('.btn,.buyrow i,.inf i,.menu,.dot').forEach(kbd);
+$('.btn,.buyrow i,.inf i,.menu').forEach(kbd);
 
 /* hero: the glowing dot and the product card belong together */
 const card=one('#s .card'),hit=document.createElement('div');hit.className='dothit';one('#s').append(hit);

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maren — Landing page</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0d06'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='22' fill='%23FBF3E8'%3Em%3C/text%3E%3C/svg%3E"><meta name="description" content="Maren is a concept furniture and home living landing page by Sans Brothers."><meta property="og:title" content="Maren — made for slow evenings"><meta property="og:description" content="Maren is a concept furniture and home living landing page by Sans Brothers."><meta property="og:type" content="website"><meta property="og:image" content="https://maren-landing-sooty.vercel.app/web/og.jpg"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@1&family=Instrument+Sans:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a0d06'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='22' fill='%23FBF3E8'%3Em%3C/text%3E%3C/svg%3E"><meta name="description" content="Maren is a concept furniture and home living landing page by Sans Brothers."><meta property="og:title" content="Maren — made for slow evenings"><meta property="og:description" content="Maren is a concept furniture and home living landing page by Sans Brothers."><meta property="og:type" content="website"><meta property="og:image" content="https://maren-landing-sooty.vercel.app/web/og.jpg"><link rel="preload" as="image" href="web/hero-cine-800.webp" imagesrcset="web/hero-cine-800.webp 800w, web/hero-cine-1400.webp 1400w, web/hero-cine.webp 2000w" imagesizes="(max-width:1023px) 124vw, 100vw" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@1&family=Instrument+Sans:ital,wght@0,400;0,500;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Serif:ital@1&family=Instrument+Sans:ital,wght@0,400;0,500;1,500&display=swap"></noscript>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{background:#1d0f07;overflow-x:hidden}
 #s{width:1600px;height:1200px;position:relative;overflow:hidden;color:#FBF3E8;font:400 15px/1.55 'Instrument Sans',system-ui,sans-serif}
@@ -102,7 +102,7 @@ small{font-size:14px;opacity:.65;display:block}
 .arc{display:flex;justify-content:center;gap:24px;height:540px;margin:0 -140px}
 .arc a{width:330px;flex:none}
 .arc div{height:420px;border-radius:200px 200px 20px 20px;overflow:hidden;margin-bottom:18px}
-.arc a{text-align:center}
+.arc a{text-align:center}.arc .ct{font:400 28px/1.2 'Marcellus',serif}
 .arc a:nth-child(1),.arc a:nth-child(5){transform:translateY(90px) rotate(var(--r))}
 .arc a:nth-child(2),.arc a:nth-child(4){transform:translateY(24px) rotate(var(--r))}
 
@@ -176,31 +176,368 @@ small{font-size:14px;opacity:.65;display:block}
 .sbt{letter-spacing:.08em;font-weight:500;margin-bottom:8px}.sb .dim2{opacity:.55}.sb>div:first-child .dim2{max-width:440px;margin-top:12px}
 .so{display:flex;gap:30px;margin-top:6px}
 .leg{display:flex;justify-content:space-between;padding:36px 0;margin-top:36px;border-top:1px solid #fbf3e830;font-size:13px;opacity:.6}
-</style><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="interact.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
+</style><style>.bar2{position:fixed;left:50%;top:14px;translate:-50% -90px;z-index:9;display:flex;align-items:center;gap:30px;padding:12px 14px 12px 26px;border-radius:99px;background:#1a0d06;color:#FBF3E8;font:500 14px 'Instrument Sans',sans-serif;white-space:nowrap;transition:translate .6s cubic-bezier(.3,1.4,.4,1)}
+.bar2.on{translate:-50% 0}.bar2 strong{font:400 19px 'Marcellus',serif}
+.bar2 a{color:inherit;text-decoration:none;opacity:.8}.bar2 b{background:#FBF3E8;color:#24140b;border-radius:99px;padding:6px 14px}
+@media(max-width:700px){.bar2 a{display:none}}
+.fly{position:fixed;width:18px;height:18px;margin:-9px;border-radius:50%;background:#C8662C;z-index:20;pointer-events:none}
+.inf i{cursor:pointer;transition:background .3s,color .3s}
+@media (prefers-reduced-motion:no-preference){
+/* intro: measuring line */
+.curtain{position:fixed;inset:0;z-index:30;color:#FBF3E8;cursor:pointer;--line:min(64vw,760px)}
+.curtain .p{position:absolute;left:0;right:0;height:50.2%;background:#1a0d06}.curtain .top{top:0}.curtain .bot{bottom:0}
+.mwrap{position:absolute;left:0;right:0;bottom:calc(50% + clamp(26px,4vh,44px));display:flex;justify-content:center}
+.mark{font:italic 500 clamp(52px,7.5vw,112px)/.92 'Instrument Sans',sans-serif;letter-spacing:-.03em;width:max-content}
+.row2{display:block;overflow:hidden;padding:0 .08em}.row2 b{display:inline-block;font-weight:500;animation:rise .8s calc(.25s + var(--i)*.05s) both cubic-bezier(.2,.8,.2,1)}
+.draft{position:absolute;left:50%;top:50%;width:var(--line);translate:-50% 0;font:500 12px/1 'Instrument Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8BC8F}
+.rule{position:relative;height:13px;translate:0 -6px}
+.rule:before,.rule:after{content:"";position:absolute;top:0;width:1px;height:13px;background:currentColor;animation:tick .4s .95s both}
+.rule:before{left:0}.rule:after{right:0}
+.rule s{position:absolute;left:0;right:0;top:6px;height:1px;background:currentColor;transform-origin:50% 50%;animation:draw 1.1s .1s both cubic-bezier(.65,0,.2,1)}
+.draft .l,.draft .r{position:absolute;top:16px;animation:tick .6s 1s both}.draft .l{left:0}.draft .r{right:0}
+.draft em{font-style:normal;font-variant-numeric:tabular-nums;color:#FBF3E8;letter-spacing:.06em}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes tick{from{opacity:0}}
+@keyframes rise{from{translate:0 110%}}
+@keyframes fade{from{opacity:0;translate:0 40px}}
+@media (max-width:600px){.draft .l{display:none}.draft .r{left:0;right:0;text-align:center}}
+.intro #s .big text{translate:0 240px}
+.intro #s .kick,.intro #s .desc,.intro #s .cta,.intro #s .card,.intro #s footer,.intro #s nav>*{opacity:0}
+/* headline masks */
+.ln1{display:block;overflow:hidden;padding:0 .06em .14em;margin:0 -.06em -.14em}
+.ln1>span{display:block;translate:0 125%;rotate:4deg;transform-origin:0 0;transition:translate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1),rotate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1)}
+.lines.in .ln1>span{translate:0 0;rotate:0deg}
+.rv{opacity:0;translate:0 60px;transition:opacity 1s var(--d),translate 1.2s var(--d) cubic-bezier(.2,.7,.2,1),background .3s,padding .4s}
+.rv.in{opacity:1;translate:0 0}
+/* hero to section 2 */
+#page #s>.dimmer{inset:0;z-index:7;background:#140a04;opacity:0;pointer-events:none;will-change:opacity}
+@media(min-width:1024px){#page #s{will-change:translate}}
+.paused .dot,.paused .dot:before,.paused .dot:after,.paused .n>button{animation-play-state:paused!important}
+#page .s-say{z-index:8;background:#F4ECDF;border-radius:80px 80px 0 0;box-shadow:0 -36px 60px -24px #0d060266}
+/* statement */
+/* words and photo pills keep their final size, so the lines never reflow; scroll scrubs them in */
+.s-say .w{display:inline-block;clip-path:inset(-20% -6% 100% -6%);translate:0 .35em}
+.s-say i{clip-path:inset(0 50% round 99px);scale:.8;background-size:140%!important}
+/* categories */
+.arc a{cursor:pointer;transition:translate .5s cubic-bezier(.3,1.5,.4,1)}.arc a:hover{translate:0 -28px}
+.arc img{transition:scale .9s cubic-bezier(.2,.7,.2,1),rotate .9s}.arc a:hover img{scale:1.12;rotate:-2deg}
+/* furniture drops onto the floor line */
+.drop .box img{translate:0 -260px;opacity:0;transform-origin:50% 100%;transition:translate .9s var(--d) cubic-bezier(.34,1.45,.5,1),opacity .4s var(--d),rotate .4s,scale .4s}
+.drop .box:before{opacity:0;scale:.3;transition:opacity .8s var(--d),scale .8s var(--d)}
+.drop .inf,.drop .dim{opacity:0;translate:0 30px;transition:opacity .8s calc(var(--d) + .45s),translate .9s calc(var(--d) + .45s),scale 1s calc(var(--d) + .6s)}
+.drop .dim{scale:0 1}
+.drop.in .box img{translate:0 0;opacity:1}.drop.in .box:before{opacity:1;scale:1}
+.drop.in .inf,.drop.in .dim{opacity:1;translate:0 0;scale:1}
+.drop.in:hover .box img{translate:0 -24px}.drop.in:hover .box:before{opacity:.45;scale:.8}
+/* materials */
+.frame{position:relative;width:660px;height:860px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.8,0,.15,1)}
+.mg.in .frame{clip-path:inset(0)}
+.frame img{width:100%;height:100%;object-fit:cover;scale:1.3;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}
+.mg.in .frame img{scale:1}
+.frame>img:first-child{object-view-box:inset(2.5% 1% 0 1%)}
+.frame .swap{position:absolute;inset:0;clip-path:circle(0 at 100% 50%);scale:1.2;transition:clip-path .8s cubic-bezier(.6,0,.2,1),scale 1.2s}
+.frame.alt .swap{clip-path:circle(150% at 100% 50%);scale:1}
+.row{cursor:pointer}.row:hover{background:#fbf3e80d;padding:0 22px}
+.row img{transition:scale .6s cubic-bezier(.3,1.5,.4,1),rotate .6s}.row:hover img{scale:1.12;rotate:-4deg}
+/* room pins */
+@keyframes ping{0%{box-shadow:0 0 0 0 #fbf3e8cc}100%{box-shadow:0 0 0 26px #fbf3e800}}
+.n>button{animation:ping 1.8s infinite}
+.rm{clip-path:inset(12% 8% round 40px);transition:clip-path 1.4s cubic-bezier(.7,0,.15,1)}.rm.in{clip-path:inset(0)}
+.n.open .pop>*{animation:fade .6s .08s both}.n.open .pop>.pi{animation-delay:.18s}
+/* quote and footer */
+.q .w{display:inline-block;opacity:0;translate:0 40px;transition:opacity .8s calc(var(--i)*.07s),translate .9s calc(var(--i)*.07s) cubic-bezier(.2,.8,.2,1)}
+.q blockquote.in .w{opacity:1;translate:0 0}
+.giant text{transition:translate 1.8s cubic-bezier(.16,.8,.2,1)}.giant:not(.in) text{translate:0 390px}
+.lu .ghost span{display:inline-block}
+}
+</style><style>.veil{position:fixed;inset:0;z-index:40;background:#140a0499;opacity:0;visibility:hidden;transition:.35s}
+.veil.on{opacity:1;visibility:visible}
+.drawer,.quick{position:fixed;z-index:41;background:#F4ECDF;color:#24140B;font:400 15px/1.5 'Instrument Sans',sans-serif;visibility:hidden}
+.drawer button,.quick button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.drawer h4,.quick h4,.drawer h5{font:400 28px/1.2 'Marcellus',serif}.drawer h5{font-size:18px}
+.drawer .x,.quick .x{width:42px;height:42px;border-radius:50%;background:#24140B;color:#FBF3E8;font-size:22px;flex:none}
+.drawer{top:0;bottom:0;right:0;width:min(420px,100%);display:flex;flex-direction:column;padding:24px;translate:100% 0;transition:translate .5s cubic-bezier(.7,0,.2,1),visibility .5s}
+.drawer.on{translate:0 0;visibility:visible}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #24140b26}
+.drawer ul{list-style:none;flex:1;overflow:auto;margin:0;padding:0}
+.drawer li{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #24140b1a}
+.drawer li img{width:72px;height:72px;object-fit:contain;background:#E8DCCB;border-radius:12px;flex:none}
+.drawer li div{flex:1}.drawer li small{display:block;opacity:.6}
+.drawer li button{padding:0;font-size:13px;text-decoration:underline;opacity:.7}
+.drawer li.none{display:block;text-align:center;padding:70px 0;border:0;opacity:.6}
+.drawer .df div{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-top:1px solid #24140b}
+.drawer .df b{font:400 28px 'Marcellus',serif}.drawer .df p{opacity:.6;font-size:13px;margin:4px 0 16px}
+.drawer .pay,.quick .qa{background:#24140B;color:#FBF3E8;border-radius:99px;padding:16px 28px;font-weight:500;transition:background .3s}
+.drawer .pay{width:100%}.drawer .pay:hover,.quick .qa:hover,.quick .qa.added{background:#A4501F}.drawer .pay:disabled{opacity:.35;pointer-events:none}
+.quick{left:50%;top:50%;translate:-50% -46%;opacity:0;width:min(880px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;transition:opacity .35s,translate .5s cubic-bezier(.3,1.4,.4,1),visibility .35s}
+.quick.on{opacity:1;visibility:visible;translate:-50% -50%}
+.quick .x{position:absolute;right:16px;top:16px}
+.quick figure{margin:0;background:#E8DCCB;display:grid;place-items:center;padding:36px;min-height:420px}
+.quick figure img{max-width:100%;max-height:380px}
+.quick .qi{padding:56px 36px 32px;display:flex;flex-direction:column}
+.quick .m{opacity:.65;margin:4px 0 24px}
+.quick dl{margin:0}.quick dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #24140b1f;font-size:14px}
+.quick dt{opacity:.55}.quick dd{margin:0;text-align:right}
+.quick .qb{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;gap:16px}
+.quick .qb b{font:400 30px 'Marcellus',serif}
+#page .obj{position:relative;cursor:zoom-in}
+#page .peek{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;border:0;border-radius:99px;padding:10px 18px;background:#24140B;color:#FBF3E8;font:500 14px 'Instrument Sans',sans-serif;white-space:nowrap;cursor:pointer;opacity:0;transition:opacity .3s}
+#page .obj:hover .peek,#page .peek:focus-visible{opacity:1}
+#page .stage .night{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .2s linear}
+/* time-of-day control sits on the photo it changes */
+#page .rm{position:relative}
+#page .dial{position:absolute;left:28px;bottom:28px;z-index:4;display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:99px;background:#24140B;color:#FBF3E8;font:500 13px/1 'Instrument Sans',sans-serif;box-shadow:0 18px 40px #0d06024d;cursor:default}
+.dial .dl{width:88px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.dial i{width:18px;height:18px;flex:none;background:currentColor;opacity:.55;transition:opacity .3s,color .3s}
+.dial .sun{opacity:1;color:#F2C57C;-webkit-mask:var(--i-sun) center/contain no-repeat;mask:var(--i-sun) center/contain no-repeat}
+.dial .moon{-webkit-mask:var(--i-moon) center/contain no-repeat;mask:var(--i-moon) center/contain no-repeat}
+.dial.late .sun{opacity:.55;color:currentColor}.dial.late .moon{opacity:1;color:#B9C7FF}
+.dial input{width:200px;appearance:none;-webkit-appearance:none;height:4px;margin:0;border-radius:9px;background:linear-gradient(90deg,#E8A263 var(--p,0%),#fbf3e840 var(--p,0%));cursor:pointer;outline:0}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#FBF3E8;box-shadow:0 0 0 4px #fbf3e833;transition:box-shadow .25s}
+.dial input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#FBF3E8;box-shadow:0 0 0 4px #fbf3e833}
+.dial input:hover::-webkit-slider-thumb{box-shadow:0 0 0 7px #fbf3e840}
+.dial input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #24140B,0 0 0 5px #E8A263}
+.dial input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #24140B,0 0 0 5px #E8A263}
+@media (max-width:1023px){
+#page .peek{opacity:1;top:auto;bottom:10px;padding:6px 12px;font-size:12px;background:#24140bcc}
+.quick{grid-template-columns:1fr}.quick figure{min-height:0;padding:24px}.quick figure img{max-height:230px}
+.quick .qi{padding:24px 22px}
+#page .dial{position:relative;left:auto;bottom:auto;margin:16px 20px 0;justify-content:center}
+#page .dial input{flex:1;width:auto}.dial .dl{width:84px}
+}
+
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 30px;z-index:60;background:#24140B;color:#FBF3E8;padding:14px 24px;border-radius:99px;font:500 14px 'Instrument Sans',sans-serif;box-shadow:0 18px 40px #0d060266;opacity:0;visibility:hidden;max-width:calc(100% - 32px);text-align:center;transition:opacity .35s,translate .5s cubic-bezier(.3,1.4,.4,1),visibility .35s}
+.toast.on{opacity:1;visibility:visible;translate:-50% 0}
+@keyframes flashring{0%{box-shadow:0 0 0 0 #C8662Cd0}100%{box-shadow:0 0 0 30px #C8662C00}}
+.flash{animation:flashring 1.1s ease-out 2;border-radius:inherit}
+#page .n>button.flash{border-radius:50%}
+#s .has.closed .dd{opacity:0!important;visibility:hidden!important}
+#s .dothit{left:880px;top:750px;width:60px;height:60px;border-radius:50%;cursor:pointer;z-index:5}
+#s>.card.hl{transform:translateY(-12px) scale(1.03);background:#FFF9F0;box-shadow:0 0 0 1.5px #E8BC8F,0 34px 70px #0d0602a6}
+#s>.card.hl .thumb{background-size:127%}
+.fl{display:block;color:inherit;text-decoration:none;opacity:.9;transition:opacity .25s,translate .3s}
+.fl:hover,.fl:focus-visible{opacity:1;translate:6px 0;color:#E8BC8F}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit}
+.inp input::placeholder{color:#FBF3E8;opacity:.55}
+@keyframes shake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+.inp.shake{animation:shake .4s}
+.srch{position:fixed;z-index:41;left:50%;top:12vh;translate:-50% -20px;width:min(640px,calc(100% - 24px));max-height:76vh;overflow:auto;background:#F4ECDF;color:#24140B;border-radius:24px;padding:20px;font:400 15px/1.5 'Instrument Sans',sans-serif;opacity:0;visibility:hidden;transition:opacity .3s,translate .45s cubic-bezier(.3,1.4,.4,1),visibility .3s}
+.srch.on{opacity:1;visibility:visible;translate:-50% 0}
+.srch .x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:0;background:#24140B;color:#FBF3E8;font-size:22px;cursor:pointer}
+.srch input{width:calc(100% - 56px);border:0;border-bottom:1px solid #24140b66;background:none;font:400 26px 'Marcellus',serif;padding:8px 0 14px;outline:0;color:inherit;margin-bottom:8px}
+.srch ul{list-style:none;margin:0;padding:0}
+.srch li{display:flex;gap:14px;align-items:center;padding:12px 8px;border-radius:14px;cursor:pointer;outline:0;transition:background .2s}
+.srch li:hover,.srch li:focus-visible{background:#24140b12}
+.srch li img{width:56px;height:56px;object-fit:contain;background:#E8DCCB;border-radius:10px}
+.srch li div{flex:1}.srch li small{display:block;opacity:.6}.srch h5{font:400 18px 'Marcellus',serif}
+.srch li.none{display:block;text-align:center;opacity:.6;cursor:default;padding:40px 0}
+@media (max-width:1023px){#s .dothit{display:none}.toast{bottom:90px}}
+</style><style>/* phone and tablet portrait. Above 1023px the 1600px design is scaled instead. */
+@media (max-width:1023px){
+html,body{overflow-x:hidden}
+html #page{width:100%;transform:none!important}
+
+/* hero: the photo, headline and cutout keep one shared coordinate box */
+html #page #s{--top:92px;width:100%;height:auto;display:flex;flex-direction:column;padding:calc(var(--top) + 90vw) 20px 60px;translate:none!important;background:#1d0f07}
+html #page #s>.bg,html #page #s>.front,html #page #s>.big{position:absolute;inset:auto;top:var(--top);left:-22.5vw;width:124vw;height:93vw;max-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
+html #page #s>.big{-webkit-mask-image:none;mask-image:none;translate:none!important}
+html #page #s>.shade,html #page #s>.dot,html #page #s>.ln{display:none}
+html #page #s>.kick{left:4vw;top:calc(var(--top) + 9vw);font-size:9vw;translate:none!important;opacity:1!important}
+html #page #s>nav{left:20px;right:20px;top:18px;padding-bottom:16px}
+html #page nav .it:not(.cart){display:none}
+html #page nav .logo{font-size:21px;margin-left:-28px}
+html #page nav .menu{width:38px;height:38px}
+html #page #s>.desc,html #page #s>.cta,html #page #s>.card,html #page #s>footer{position:relative;inset:auto;width:auto;z-index:4}
+html #page #s>.desc{order:1;font-size:clamp(26px,7vw,40px)}
+html #page #s>.cta{order:2;align-self:flex-start;margin-top:22px}
+html #page #s>.card{order:3;margin-top:30px;gap:14px;max-width:440px}
+html #page .card .thumb{width:104px;height:104px}
+html #page .card b{font-size:20px}
+html #page .card .buyrow{margin-top:12px}
+html #page #s>footer{order:4;margin-top:30px;flex-direction:column;gap:10px;font-size:11px}
+
+html #page .s-say{z-index:5;margin-top:-32px;font-size:clamp(25px,7.7vw,58px);line-height:1.42;padding:72px 16px;border-radius:32px 32px 0 0!important}
+html #page .s-say br.m{display:inline}
+html #page .s-say br.d{display:none}
+html #page .s-say i{height:.95em;vertical-align:-.12em}
+html #page .s-say i,html #page .s-say i.lit{width:2.1em!important;margin:0 2px!important}
+
+/* categories become a swipe row */
+html #page .s-cat{padding:0 0 70px}
+html #page .arc{margin:0;height:auto;gap:14px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scrollbar-width:none}
+html #page .arc a{width:min(62vw,280px);transform:none!important;scroll-snap-align:center}
+html #page .arc div{height:min(78vw,350px)}
+
+/* products: two columns */
+html #page .lu{display:flex;flex-direction:column;padding:80px 16px 90px}
+html #page .lu .intro{order:1;flex-direction:column;text-align:center;gap:14px}
+html #page .lu .intro h2{order:-1;font-size:clamp(40px,11vw,76px)}
+html #page .lu .intro p{width:auto;max-width:300px}
+html #page .lu .intro p:last-child{display:none}
+html #page .lu .ghost{order:2;position:static;font-size:34vw;line-height:.95;translate:none!important;margin-top:8px;white-space:nowrap}
+html #page .line{order:3;position:relative;grid-template-columns:1fr 1fr;gap:44px 12px;margin-top:-4vw}
+html #page .line article{min-width:0}
+html #page .obj{height:min(48vw,330px)}
+html #page .box{display:flex;justify-content:center;width:100%}
+html #page .box img{height:auto!important;max-width:100%;max-height:min(46vw,315px)}
+html #page .dim{width:100%!important;margin:12px auto 14px}
+html #page .inf{padding:0 4px}
+html #page .inf h3{font-size:clamp(18px,4.8vw,26px)}
+html #page .inf small{font-size:13px;min-height:2.9em}
+html #page .inf div{margin-top:12px;padding-top:12px}
+html #page .inf b{font-size:20px}
+html #page .inf i{width:40px;height:40px}
+html #page .lu .foot1{order:4;margin-top:50px}
+
+/* materials */
+html #page .v{padding:80px 20px}
+html #page .v h2{font-size:clamp(40px,11vw,76px)}
+html #page .hd{grid-template-columns:1fr;gap:22px;margin-bottom:44px}
+html #page .hd p{font-size:16px;margin-bottom:20px}
+html #page .mg{grid-template-columns:1fr;gap:30px}
+html #page .mg>img,html #page .frame{width:100%;height:min(110vw,640px)}
+html #page .row{grid-template-columns:72px 1fr;gap:6px 18px;padding:18px 0}
+html #page .row img{grid-row:span 2;width:72px;height:92px}
+html #page .row h3{font-size:28px;margin-bottom:2px}
+html #page .row p{font-size:14px}
+html #page .row div:last-child{grid-column:2;text-align:left}
+
+/* room: pins on the photo, details in a bottom sheet */
+html #page .rm{clip-path:none!important;overflow:visible;margin:0 -20px}
+html #page .stage{scale:none!important}
+html #page .n{width:30px;height:30px;margin:-15px}
+html #page .n>button{width:30px;height:30px;font-size:18px;box-shadow:0 0 0 5px #fbf3e84d}
+html #page .pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-width:520px;margin:0 auto;display:flex;gap:14px;align-items:center;z-index:25;border-radius:18px;scale:1;translate:0 30px}
+html #page .pop:before{display:none}
+html #page .pop img{width:104px;height:120px;flex:none;border-radius:10px}
+html #page .pop .pi{flex:1;padding:0 4px 0 0;min-width:0}
+html #page .pop h3{font-size:19px}
+html #page .pop .pr1{margin-top:10px;padding-top:10px}
+html #page .pop .pr1 b{font-size:20px}
+html #page .n:not(.open) .pop{opacity:0;visibility:hidden;translate:0 30px}
+html #page .n.open .pop{opacity:1;visibility:visible;translate:0 0}
+html #page .tot{flex-direction:column;gap:20px;margin-top:28px;text-align:center}
+
+/* quote */
+html #page .q{height:auto;display:flex;flex-direction:column;clip-path:none!important}
+html #page .q>img{position:static;width:100%;height:min(100vw,640px);object-position:72% 50%;scale:none!important;translate:none!important}
+html #page .q blockquote{position:static;width:auto;padding:44px 20px 0;font-size:clamp(30px,8vw,48px)}
+html #page .q cite{position:static;width:auto;margin:30px 20px 60px;flex-wrap:wrap;gap:16px;align-items:center}
+html #page .mt{clip-path:none!important}
+
+/* footer */
+html #page .ft{padding:80px 20px 0}
+html #page .ft h2{font-size:clamp(40px,11vw,70px)}
+html #page .ft .top{grid-template-columns:1fr;gap:28px;padding-bottom:12px;border-bottom:0}
+html #page .inp{font-size:16px;gap:12px}
+html #page .fc{grid-template-columns:1fr 1fr;gap:32px 16px;padding:44px 0}
+html #page .fc>div:first-child{grid-column:1/-1}
+html #page .giant{width:100%;height:auto}
+html #page .sb{grid-template-columns:1fr;gap:34px;padding:40px 0 90px;margin-top:24px}
+html #page .so{flex-wrap:wrap;gap:20px}
+
+.drop .box img{translate:0 -90px}
+}
+</style><style>:root{--i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E");--i-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");--i-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E");--i-plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");--i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");--i-close:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+#page #s nav .menu,#page .buyrow i,#page .inf i,#page .n>button,#page .btn i,.drawer .x,.quick .x,.srch .x,.sheet button{font-size:0;line-height:0}
+#page #s nav .menu,#page .buyrow i,#page .inf i,#page .n>button,.drawer .x,.quick .x,.srch .x,.sheet button{display:flex;align-items:center;justify-content:center;padding:0}
+#page #s nav .menu::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-menu) center/contain no-repeat;mask:var(--i-menu) center/contain no-repeat}
+#page .buyrow i::before,#page .inf i::before,#page .n>button::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-plus) center/contain no-repeat;mask:var(--i-plus) center/contain no-repeat}
+#page .buyrow i.added::before,#page .inf i.added::before{-webkit-mask-image:var(--i-check);mask-image:var(--i-check)}
+#page .btn i span::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-arrow) center/contain no-repeat;mask:var(--i-arrow) center/contain no-repeat}
+#page .btn i span{display:block;width:18px;height:18px}
+#page .btn i::before{content:"";background:currentColor;-webkit-mask:var(--i-arrow) center/18px no-repeat;mask:var(--i-arrow) center/18px no-repeat}
+.drawer .x::before,.quick .x::before,.srch .x::before,.sheet button::before{content:"";display:block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i-close) center/contain no-repeat;mask:var(--i-close) center/contain no-repeat}
+#page #s nav .it i{font-size:0;line-height:0;width:12px;height:12px;vertical-align:-1px}
+#page #s nav .it i::before{content:"";display:block;flex:none;width:12px;height:12px;background:currentColor;-webkit-mask:var(--i-down) center/contain no-repeat;mask:var(--i-down) center/contain no-repeat}
+#page .arr{display:inline-block;width:14px;height:14px;margin-left:6px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--i-arrow) center/contain no-repeat;mask:var(--i-arrow) center/contain no-repeat}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#s footer span{cursor:pointer;transition:color .25s}#s footer span:hover{color:#E8BC8F}#s footer .arr{transition:translate .3s}#s footer span:hover .arr{translate:5px 0}
+:focus-visible{outline:2px solid #E8A263;outline-offset:3px}
+#page .n>button::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+/* pins: the drawn icon replaces the text glyph at every breakpoint */
+html #page .n>button{font-size:0!important}
+/* muted text on cream stays above 4.5:1 */
+.quick dt,.drawer li small,.drawer .df p,.srch li small,#page .tot .lab{opacity:.72}
+/* category cards became real links: keep the type colour, no underline */
+#page .arc a,#page .dd a{color:inherit;text-decoration:none}
+:root{--i-sun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");--i-moon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E")}
+/* menu: one full-screen panel for every screen size */
+.sheet{position:fixed;inset:0;z-index:28;display:flex;flex-direction:column;padding:28px 40px 36px;background:#1a0d06;color:#FBF3E8;font:400 15px/1.4 'Instrument Sans',sans-serif;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.76,0,.2,1),visibility 0s .7s;overflow:auto}
+.sheet.on{clip-path:inset(0);visibility:visible;transition:clip-path .7s cubic-bezier(.76,0,.2,1),visibility 0s}
+.sheet a{color:inherit;text-decoration:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #fbf3e833}
+.sh-logo{font:italic 500 25px/.92 'Instrument Sans',sans-serif;letter-spacing:-.03em}
+.sheet .sh-top button{width:44px;height:44px;border-radius:50%;border:0;background:#FBF3E8;color:#24140B;cursor:pointer;transition:rotate .4s,background .3s}
+.sheet .sh-top button:hover{rotate:90deg;background:#E8BC8F}
+.sh-links{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 0}
+.sh-links a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:min(1.6vh,16px) 0;border-bottom:1px solid #fbf3e81f;transition:color .3s,padding .4s cubic-bezier(.3,1.4,.4,1)}
+.sh-links em{font:500 13px 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.12em;color:#E8BC8F}
+.sh-links span{font:400 clamp(40px,6.4vw,92px)/1 'Marcellus',serif;letter-spacing:-.03em}
+.sh-links small{font-size:14px;opacity:.6;text-align:right}
+.sh-links a:hover,.sh-links a:focus-visible{color:#E8BC8F;padding-left:18px}
+.sh-foot{display:flex;justify-content:space-between;gap:20px;font-size:14px;opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+.sh-links a{opacity:0;translate:0 40px;transition:opacity .5s,translate .7s cubic-bezier(.16,.8,.2,1),color .3s,padding .4s cubic-bezier(.3,1.4,.4,1)}
+.sheet.on .sh-links a{opacity:1;translate:0 0;transition-delay:calc(.28s + var(--i)*.06s),calc(.28s + var(--i)*.06s),0s,0s}
+}
+@media (max-width:700px){.sheet{padding:18px 20px 28px}.sh-top{padding-bottom:16px}.sh-links a{grid-template-columns:36px 1fr;gap:12px}.sh-links small{display:none}.sh-foot{flex-direction:column;gap:6px}}
+/* declared width/height only reserve space; CSS keeps the real proportions */
+#page .box img{width:auto}
+#page .stage>.main,#page .mg img{height:auto}
+#page .frame img{height:100%}
+</style><style>html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+</style>
 <div id="page"><main id="s">
-<img class="bg" src="web/hero-cine.webp" alt="Olive bouclé sofa in a walnut-panelled room"><div class="shade"></div>
+<img class="bg" src="web/hero-cine.webp" srcset="web/hero-cine-800.webp 800w, web/hero-cine-1400.webp 1400w, web/hero-cine.webp 2000w" sizes="(max-width:1023px) 124vw, 100vw" width="2000" height="1500" fetchpriority="high" decoding="async" alt="Olive bouclé sofa in a walnut-panelled room"><div class="shade"></div>
 <h1 class="sr">Maren, furniture and home living made for slow evenings</h1><nav><div><span class="menu" tabindex="0">≡</span><span class="it has" tabindex="0">Collections<i>⌄</i><span class="dd"><a><span>Sofas</span><small>18</small></a><a><span>Lounge chairs</span><small>24</small></a><a><span>Tables</span><small>30</small></a><a><span>Lighting</span><small>31</small></a></span></span><span class="it has" tabindex="0">Rooms<i>⌄</i><span class="dd"><a><span>Living</span><small>46</small></a><a><span>Dining</span><small>27</small></a><a><span>Bedroom</span><small>22</small></a><a><span>Study</span><small>17</small></a></span></span><span class="it" tabindex="0">Materials</span></div><span class="logo">maren<br>studio</span><div><span class="it" tabindex="0">Search</span><span class="it" tabindex="0">Sign in</span><span class="it cart" tabindex="0">Cart (0)</span></div></nav>
-<div class="kick">made for slow</div><svg class="big" viewBox="0 0 1600 1200"><text x="312" y="446" textLength="1248" lengthAdjust="spacingAndGlyphs">EVENINGS</text></svg><img class="front" src="web/hero-cine-front.webp" alt="">
+<div class="kick">made for slow</div><svg class="big" viewBox="0 0 1600 1200"><text x="312" y="446" textLength="1248" lengthAdjust="spacingAndGlyphs">EVENINGS</text></svg><img class="front" src="web/hero-cine-front.webp" srcset="web/hero-cine-front-800.webp 800w, web/hero-cine-front-1400.webp 1400w, web/hero-cine-front.webp 2000w" sizes="(max-width:1023px) 124vw, 100vw" width="2000" height="1500" decoding="async" alt="">
 <div class="dot"></div><div class="ln"></div>
 <div class="card"><div class="thumb"></div><div style="flex:1;padding:6px 6px 0 0"><b>Haru Curved Sofa</b><small>Olive bouclé, solid walnut</small><div class="buyrow"><span>$1,890</span><i>+</i></div></div></div>
 <p class="desc">A low, generous curve,<br>made to be <em>sunk into.</em></p>
 <div class="cta btn light" tabindex="0"><span class="lb">Shop the collection</span><i><span>→</span></i></div>
 <footer><span>Responsibly sourced wood <i class="arr"></i></span><span>The Haru series <i class="arr"></i></span><span>Made to order, 6 weeks <i class="arr"></i></span></footer>
 </main>
-<section class="s-say">We build furniture <i style="background-image:url(web/08-story-craftsman.webp)"></i> <br class="m">from honest wood <br><i style="background-image:url(web/10-swatch-teak.webp)"></i> and soft cloth, <br class="m">for rooms <br class="d">where <br class="m"><em>nobody is in <br class="m">a hurry</em> <i style="background-image:url(web/09-room-living.webp)"></i></section>
-<section class="s-cat"><div class="arc"><a style="--r:-8deg"><div><img loading="lazy" decoding="async" class="fit" src="web/02-cat-lounge-chair.webp" alt="Lounge chairs"></div><h3>Lounge chairs</h3><small>24 pieces</small></a><a style="--r:-4deg"><div><img loading="lazy" decoding="async" class="fit" src="web/03-cat-coffee-table.webp" alt="Coffee tables"></div><h3>Coffee tables</h3><small>18 pieces</small></a><a style="--r:0deg"><div><img loading="lazy" decoding="async" class="fit" src="web/04-cat-lamp.webp" alt="Lighting"></div><h3>Lighting</h3><small>31 pieces</small></a><a style="--r:4deg"><div><img loading="lazy" decoding="async" class="fit" src="web/07-product-side-table.webp" alt="Side tables"></div><h3>Side tables</h3><small>12 pieces</small></a><a style="--r:8deg"><div><img loading="lazy" decoding="async" class="fit" src="web/06-product-dining-chair.webp" alt="Dining"></div><h3>Dining</h3><small>27 pieces</small></a></div></section>
+<section class="s-say">We build furniture <i style="background-image:url(web/08-story-craftsman.webp)"></i> <br class="m">from honest wood <br><i style="background-image:url(web/10-swatch-teak-s.webp)"></i> and soft cloth, <br class="m">for rooms <br class="d">where <br class="m"><em>nobody is in <br class="m">a hurry</em> <i style="background-image:url(web/09-room-living.webp)"></i></section>
+<section class="s-cat"><div class="arc"><a style="--r:-8deg"><div><img width="700" height="869" loading="lazy" decoding="async" class="fit" src="web/02-cat-lounge-chair.webp" alt="Lounge chairs"></div><h2 class="ct">Lounge chairs</h2><small>24 pieces</small></a><a style="--r:-4deg"><div><img width="700" height="869" loading="lazy" decoding="async" class="fit" src="web/03-cat-coffee-table.webp" alt="Coffee tables"></div><h2 class="ct">Coffee tables</h2><small>18 pieces</small></a><a style="--r:0deg"><div><img width="700" height="869" loading="lazy" decoding="async" class="fit" src="web/04-cat-lamp.webp" alt="Lighting"></div><h2 class="ct">Lighting</h2><small>31 pieces</small></a><a style="--r:4deg"><div><img width="700" height="869" loading="lazy" decoding="async" class="fit" src="web/07-product-side-table.webp" alt="Side tables"></div><h2 class="ct">Side tables</h2><small>12 pieces</small></a><a style="--r:8deg"><div><img width="700" height="869" loading="lazy" decoding="async" class="fit" src="web/06-product-dining-chair.webp" alt="Dining"></div><h2 class="ct">Dining</h2><small>27 pieces</small></a></div></section>
 
 <section class="lu"><div class="ghost">stay in</div><div class="intro"><p>Four favourites from this season, each built to order in our workshop.</p><h2>Pieces people</h2><p>Drawn to one scale, so you can see how they sit together.</p></div>
-<div class="line"><article><div class="obj"><div class="box"><img loading="lazy" decoding="async" src="web/cut-momo.webp" style="height:334px" alt="Momo Swivel Chair"></div></div><div class="dim" style="width:348px">78 CM</div><div class="inf"><h3>Momo Swivel Chair</h3><small>Rust velvet, swivel base</small><div><b>$890</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img loading="lazy" decoding="async" src="web/cut-ilo.webp" style="height:352px" alt="Ilo Dining Chair"></div></div><div class="dim" style="width:256px">52 CM</div><div class="inf"><h3>Ilo Dining Chair</h3><small>Walnut, paper cord</small><div><b>$420</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img loading="lazy" decoding="async" src="web/cut-tuff.webp" style="height:373px" alt="Tuff Side Table"></div></div><div class="dim" style="width:177px">35 CM</div><div class="inf"><h3>Tuff Side Table</h3><small>Unfilled travertine</small><div><b>$360</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img loading="lazy" decoding="async" src="web/cut-sora.webp" style="height:361px" alt="Sora Lounge Chair"></div></div><div class="dim" style="width:384px">84 CM</div><div class="inf"><h3>Sora Lounge Chair</h3><small>Walnut, ivory bouclé</small><div><b>$1,150</b><i>+</i></div></div></article></div>
+<div class="line"><article><div class="obj"><div class="box"><img width="732" height="726" loading="lazy" decoding="async" src="web/cut-momo.webp" style="height:334px" alt="Momo Swivel Chair"></div></div><div class="dim" style="width:348px">78 CM</div><div class="inf"><h3>Momo Swivel Chair</h3><small>Rust velvet, swivel base</small><div><b>$890</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img width="550" height="760" loading="lazy" decoding="async" src="web/cut-ilo.webp" style="height:352px" alt="Ilo Dining Chair"></div></div><div class="dim" style="width:256px">52 CM</div><div class="inf"><h3>Ilo Dining Chair</h3><small>Walnut, paper cord</small><div><b>$420</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img width="370" height="760" loading="lazy" decoding="async" src="web/cut-tuff.webp" style="height:373px" alt="Tuff Side Table"></div></div><div class="dim" style="width:177px">35 CM</div><div class="inf"><h3>Tuff Side Table</h3><small>Unfilled travertine</small><div><b>$360</b><i>+</i></div></div></article><article><div class="obj"><div class="box"><img width="809" height="760" loading="lazy" decoding="async" src="web/cut-sora.webp" style="height:361px" alt="Sora Lounge Chair"></div></div><div class="dim" style="width:384px">84 CM</div><div class="inf"><h3>Sora Lounge Chair</h3><small>Walnut, ivory bouclé</small><div><b>$1,150</b><i>+</i></div></div></article></div>
 <div class="foot1"><span class="btn dark " tabindex="0"><span class="lb">View all 112 pieces</span><i><span>→</span></i></span></div></section>
 <section class="v mt"><div class="hd"><h2>Four materials,<br><em>nothing to hide</em></h2><div><p>We keep the list short so we can know every supplier by name.</p><span class="btn light " tabindex="0"><span class="lb">Visit the workshop</span><i><span>→</span></i></span></div></div>
-<div class="mg"><img loading="lazy" decoding="async" src="web/p2-still.webp" alt=""><div class="rows"><div class="row"><img loading="lazy" decoding="async" src="web/10-swatch-teak.webp" alt=""><div><h3>Teak</h3><p>Reclaimed and oiled by hand</p></div><div><span class="lab">Central Java</span></div></div><div class="row"><img loading="lazy" decoding="async" src="web/11-swatch-linen.webp" alt=""><div><h3>Linen</h3><p>Stonewashed, softer every year</p></div><div><span class="lab">Portugal</span></div></div><div class="row"><img loading="lazy" decoding="async" src="web/12-swatch-boucle.webp" alt=""><div><h3>Bouclé</h3><p>Dense loop, made for daily use</p></div><div><span class="lab">Italy</span></div></div><div class="row"><img loading="lazy" decoding="async" src="web/13-swatch-rattan.webp" alt=""><div><h3>Rattan</h3><p>Cane woven one strand at a time</p></div><div><span class="lab">Cirebon</span></div></div></div></div></section>
+<div class="mg"><img width="1000" height="1241" loading="lazy" decoding="async" src="web/p2-still.webp" alt=""><div class="rows"><div class="row"><img width="360" height="360" loading="lazy" decoding="async" src="web/10-swatch-teak-s.webp" data-full="web/10-swatch-teak.webp" alt=""><div><h3>Teak</h3><p>Reclaimed and oiled by hand</p></div><div><span class="lab">Central Java</span></div></div><div class="row"><img width="360" height="360" loading="lazy" decoding="async" src="web/11-swatch-linen-s.webp" data-full="web/11-swatch-linen.webp" alt=""><div><h3>Linen</h3><p>Stonewashed, softer every year</p></div><div><span class="lab">Portugal</span></div></div><div class="row"><img width="360" height="360" loading="lazy" decoding="async" src="web/12-swatch-boucle-s.webp" data-full="web/12-swatch-boucle.webp" alt=""><div><h3>Bouclé</h3><p>Dense loop, made for daily use</p></div><div><span class="lab">Italy</span></div></div><div class="row"><img width="360" height="360" loading="lazy" decoding="async" src="web/13-swatch-rattan-s.webp" data-full="web/13-swatch-rattan.webp" alt=""><div><h3>Rattan</h3><p>Cane woven one strand at a time</p></div><div><span class="lab">Cirebon</span></div></div></div></div></section>
 <section class="v"><div class="hd"><h2>Shop the <em>room</em></h2><div><p>Everything in this living room is ours. Take one piece, or all of it.</p></div></div>
-<div class="rm"><div class="stage"><img loading="lazy" decoding="async" class="main" src="web/09-room-living.webp" alt=""><div class="n open" style="left:26%;top:63%"><button aria-label="Haru Curved Sofa">+</button><div class="pop top"><img loading="lazy" decoding="async" src="web/pop-1.webp" alt=""><div class="pi"><h3>Haru Curved Sofa</h3><small>Olive bouclé, walnut</small><div class="pr1"><b>$1,890</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:52%;top:73%"><button aria-label="Oden Drum Table">+</button><div class="pop top"><img loading="lazy" decoding="async" src="web/pop-2.webp" alt=""><div class="pi"><h3>Oden Drum Table</h3><small>Solid oak</small><div class="pr1"><b>$640</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:68%;top:28%"><button aria-label="Kiln Table Lamp">+</button><div class="pop left"><img loading="lazy" decoding="async" src="web/pop-3.webp" alt=""><div class="pi"><h3>Kiln Table Lamp</h3><small>Terracotta, linen</small><div class="pr1"><b>$210</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:87%;top:65%"><button aria-label="Sena Sling Chair">+</button><div class="pop left"><img loading="lazy" decoding="async" src="web/pop-4.webp" alt=""><div class="pi"><h3>Sena Sling Chair</h3><small>Saddle leather, teak</small><div class="pr1"><b>$980</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div></div></div><div class="tot"><span class="lab">Hover or tap a point to see the piece</span><span class="btn dark room" tabindex="0"><span class="lb">Add the room to cart, $3,720</span><i><span>→</span></i></span></div></section>
-<section class="q"><img loading="lazy" decoding="async" src="web/p2-reading.webp" alt=""><blockquote>“We bought the Haru for guests. Now nobody gets up, <em>including us.</em>”</blockquote><cite><span>Nadia R., Lisbon</span><span class="btn light sm" tabindex="0"><span class="lb">Shop the Haru</span><i><span>→</span></i></span></cite></section>
+<div class="rm"><div class="stage"><img width="1600" height="904" loading="lazy" decoding="async" class="main" src="web/09-room-living.webp" alt=""><div class="n open" style="left:26%;top:63%"><button aria-label="Haru Curved Sofa">+</button><div class="pop top"><img width="640" height="292" loading="lazy" decoding="async" src="web/pop-1.webp" alt=""><div class="pi"><h3>Haru Curved Sofa</h3><small>Olive bouclé, walnut</small><div class="pr1"><b>$1,890</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:52%;top:73%"><button aria-label="Oden Drum Table">+</button><div class="pop top"><img width="560" height="370" loading="lazy" decoding="async" src="web/pop-2.webp" alt=""><div class="pi"><h3>Oden Drum Table</h3><small>Solid oak</small><div class="pr1"><b>$640</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:68%;top:28%"><button aria-label="Kiln Table Lamp">+</button><div class="pop left"><img width="288" height="398" loading="lazy" decoding="async" src="web/pop-3.webp" alt=""><div class="pi"><h3>Kiln Table Lamp</h3><small>Terracotta, linen</small><div class="pr1"><b>$210</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div><div class="n" style="left:87%;top:65%"><button aria-label="Sena Sling Chair">+</button><div class="pop left"><img width="416" height="506" loading="lazy" decoding="async" src="web/pop-4.webp" alt=""><div class="pi"><h3>Sena Sling Chair</h3><small>Saddle leather, teak</small><div class="pr1"><b>$980</b><button class="btn dark sm add"><span class="lb">Add</span><i><span>→</span></i></button></div></div></div></div></div></div><div class="tot"><span class="lab">Hover or tap a point to see the piece</span><span class="btn dark room" tabindex="0"><span class="lb">Add the room to cart, $3,720</span><i><span>→</span></i></span></div></section>
+<section class="q"><img width="1800" height="1018" loading="lazy" decoding="async" src="web/p2-reading.webp" alt=""><blockquote>“We bought the Haru for guests. Now nobody gets up, <em>including us.</em>”</blockquote><cite><span>Nadia R., Lisbon</span><span class="btn light sm" tabindex="0"><span class="lb">Shop the Haru</span><i><span>→</span></i></span></cite></section>
 <div class="ft"><div class="top"><h2>Letters for<br><em>slow Sundays</em></h2><div><p style="margin-bottom:44px;opacity:.7">New pieces and workshop notes, once a month.</p><div class="inp"><span>Your email address</span><span class="btn light sm" tabindex="0"><span class="lb">Subscribe</span><i><span>→</span></i></span></div></div></div>
 <div class="fc"><div style="width:340px;font:400 26px/1.4 'Marcellus',serif">Furniture and home living, made to order in small batches.</div><div><span class="lab">Shop</span>Sofas<br>Chairs<br>Tables<br>Lighting</div><div><span class="lab">Studio</span>Materials<br>Workshop<br>Journal</div><div><span class="lab">Help</span>Delivery<br>Care guide<br>Contact</div></div>
 <svg class="giant" viewBox="0 0 1440 352"><text x="0" y="350" textLength="1440" lengthAdjust="spacingAndGlyphs">MAREN</text></svg><div class="sb"><div><p class="sbt"><a href="https://www.sansbrothers.com/" target="_blank" rel="noopener">©MAREN × SANS BROTHERS</a></p><p>A concept project by <a href="https://www.sansbrothers.com/" target="_blank" rel="noopener"><u>Sans Brothers.</u></a></p><p class="dim2">Maren is a concept project and is not for sale. Product images are AI-generated. All product data is simulated.</p></div><div><p class="dim2">Business enquiry</p><p><a href="mailto:hello@sansbrothers.com">hello@sansbrothers.com</a></p><p class="dim2" style="margin-top:28px">Follow Sans Brothers</p><p class="so"><a href="https://dribbble.com/sansbrothers" target="_blank" rel="noopener">Dribbble</a><a href="https://www.behance.net/sansbrothers" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/hellosansbrothers/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/hello-sans-brothers/" target="_blank" rel="noopener">LinkedIn</a><a href="https://contra.com/sansbrothers/work" target="_blank" rel="noopener">Contra</a></p></div></div></div>
 </div>
 <script>const f=()=>{const w=document.documentElement.clientWidth,m=w<1024,k=w/1600;page.style.transform=m?'':`scale(${k})`;document.body.style.height=m?'':page.offsetHeight*k+'px';document.body.style.overflow='hidden auto'};addEventListener('resize',f);addEventListener('load',f);f()</script>
-<script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js"></script><script src="motion.js"></script><script src="interact.js"></script>
+<script defer src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js"></script><script defer src="motion.js"></script><script defer src="interact.js"></script>

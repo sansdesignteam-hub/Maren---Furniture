@@ -23,7 +23,8 @@
 @keyframes rise{from{translate:0 110%}}
 @keyframes fade{from{opacity:0;translate:0 40px}}
 @media (max-width:600px){.draft .l{display:none}.draft .r{left:0;right:0;text-align:center}}
-.intro #s .big text,.intro #s .kick,.intro #s .desc,.intro #s .cta,.intro #s .card,.intro #s footer,.intro #s nav>*{opacity:0}
+.intro #s .big text{translate:0 240px}
+.intro #s .kick,.intro #s .desc,.intro #s .cta,.intro #s .card,.intro #s footer,.intro #s nav>*{opacity:0}
 /* headline masks */
 .ln1{display:block;overflow:hidden;padding:0 .06em .14em;margin:0 -.06em -.14em}
 .ln1>span{display:block;translate:0 125%;rotate:4deg;transform-origin:0 0;transition:translate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1),rotate 1.2s calc(var(--i)*.14s) cubic-bezier(.16,.8,.2,1)}
@@ -37,7 +38,7 @@
 #page .s-say{z-index:8;background:#F4ECDF;border-radius:80px 80px 0 0;box-shadow:0 -36px 60px -24px #0d060266}
 /* statement */
 /* words and photo pills keep their final size, so the lines never reflow; scroll scrubs them in */
-.s-say .w{display:inline-block;opacity:.14;translate:0 .3em}
+.s-say .w{display:inline-block;clip-path:inset(-20% -6% 100% -6%);translate:0 .35em}
 .s-say i{clip-path:inset(0 50% round 99px);scale:.8;background-size:140%!important}
 /* categories */
 .arc a{cursor:pointer;transition:translate .5s cubic-bezier(.3,1.5,.4,1)}.arc a:hover{translate:0 -28px}

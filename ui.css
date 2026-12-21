@@ -42,3 +42,7 @@ html #page .n>button{font-size:0!important}
 .sheet.on .sh-links a{opacity:1;translate:0 0;transition-delay:calc(.28s + var(--i)*.06s),calc(.28s + var(--i)*.06s),0s,0s}
 }
 @media (max-width:700px){.sheet{padding:18px 20px 28px}.sh-top{padding-bottom:16px}.sh-links a{grid-template-columns:36px 1fr;gap:12px}.sh-links small{display:none}.sh-foot{flex-direction:column;gap:6px}}
+/* declared width/height only reserve space; CSS keeps the real proportions */
+#page .box img{width:auto}
+#page .stage>.main,#page .mg img{height:auto}
+#page .frame img{height:100%}

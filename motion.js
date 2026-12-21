@@ -40,14 +40,17 @@ document.body.append(bar);
 const small=matchMedia('(max-width:1023px)');
 const sheet=document.createElement('div');sheet.className='sheet';
 sheet.setAttribute('data-lenis-prevent','');
-sheet.innerHTML='<button aria-label="Close menu">×</button><a href=".lu">Pieces</a><a href=".mt">Materials</a><a href=".rm">Rooms</a><a href=".ft">Contact</a>';
+sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Menu');
+sheet.innerHTML=`<div class="sh-top"><span class="sh-logo">maren<br>studio</span><button aria-label="Close menu">×</button></div>
+<div class="sh-links" role="navigation">${[['.lu','Pieces','Four favourites'],['.s-cat','Collections','Sofas, chairs, tables, lighting'],['.mt','Materials','Teak, linen, bouclé, rattan'],['.rm','Shop the room','The living room, piece by piece'],['.ft','Contact','Letters and enquiries']].map(([h,t,s],i)=>`<a href="${h}" style="--i:${i}"><em>0${i+1}</em><span>${t}</span><small>${s}</small></a>`).join('')}</div>
+<div class="sh-foot"><span>Made to order in small batches</span><a href="mailto:hello@sansbrothers.com">hello@sansbrothers.com</a></div>`;
 document.body.append(sheet);
 const menu=one('#s nav .menu');
 const closeSheet=back=>{if(!sheet.classList.contains('on'))return;sheet.classList.remove('on');lenis?.start();document.documentElement.style.overflow='';if(back)menu.focus()};
-menu.onclick=()=>{if(!small.matches)return;sheet.classList.add('on');lenis?.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>one('button',sheet).focus(),60)};
+menu.onclick=()=>{sheet.classList.add('on');lenis?.stop();document.documentElement.style.overflow='hidden';setTimeout(()=>one('button',sheet).focus(),60)};
 one('button',sheet).onclick=()=>closeSheet(true);
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet(true);open(null)}});
-$('a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();closeSheet();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
+$('.sh-links a',sheet).forEach(a=>a.onclick=e=>{e.preventDefault();closeSheet();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm,.s-cat'))});
 /* on small screens the popup is a bottom sheet: start closed, close once the room is gone */
 if(small.matches)open(null);
 new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)}).observe(one('.rm'));

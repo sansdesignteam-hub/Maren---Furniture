@@ -22,3 +22,23 @@ html #page .n>button{font-size:0!important}
 /* category cards became real links: keep the type colour, no underline */
 #page .arc a,#page .dd a{color:inherit;text-decoration:none}
 :root{--i-sun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E");--i-moon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E")}
+/* menu: one full-screen panel for every screen size */
+.sheet{position:fixed;inset:0;z-index:28;display:flex;flex-direction:column;padding:28px 40px 36px;background:#1a0d06;color:#FBF3E8;font:400 15px/1.4 'Instrument Sans',sans-serif;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s cubic-bezier(.76,0,.2,1),visibility 0s .7s;overflow:auto}
+.sheet.on{clip-path:inset(0);visibility:visible;transition:clip-path .7s cubic-bezier(.76,0,.2,1),visibility 0s}
+.sheet a{color:inherit;text-decoration:none}
+.sh-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #fbf3e833}
+.sh-logo{font:italic 500 25px/.92 'Instrument Sans',sans-serif;letter-spacing:-.03em}
+.sheet .sh-top button{width:44px;height:44px;border-radius:50%;border:0;background:#FBF3E8;color:#24140B;cursor:pointer;transition:rotate .4s,background .3s}
+.sheet .sh-top button:hover{rotate:90deg;background:#E8BC8F}
+.sh-links{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 0}
+.sh-links a{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:20px;padding:min(1.6vh,16px) 0;border-bottom:1px solid #fbf3e81f;transition:color .3s,padding .4s cubic-bezier(.3,1.4,.4,1)}
+.sh-links em{font:500 13px 'Instrument Sans',sans-serif;font-style:normal;letter-spacing:.12em;color:#E8BC8F}
+.sh-links span{font:400 clamp(40px,6.4vw,92px)/1 'Marcellus',serif;letter-spacing:-.03em}
+.sh-links small{font-size:14px;opacity:.6;text-align:right}
+.sh-links a:hover,.sh-links a:focus-visible{color:#E8BC8F;padding-left:18px}
+.sh-foot{display:flex;justify-content:space-between;gap:20px;font-size:14px;opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+.sh-links a{opacity:0;translate:0 40px;transition:opacity .5s,translate .7s cubic-bezier(.16,.8,.2,1),color .3s,padding .4s cubic-bezier(.3,1.4,.4,1)}
+.sheet.on .sh-links a{opacity:1;translate:0 0;transition-delay:calc(.28s + var(--i)*.06s),calc(.28s + var(--i)*.06s),0s,0s}
+}
+@media (max-width:700px){.sheet{padding:18px 20px 28px}.sh-top{padding-bottom:16px}.sh-links a{grid-template-columns:36px 1fr;gap:12px}.sh-links small{display:none}.sh-foot{flex-direction:column;gap:6px}}

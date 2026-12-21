@@ -19,3 +19,5 @@
 html #page .n>button{font-size:0!important}
 /* muted text on cream stays above 4.5:1 */
 .quick dt,.drawer li small,.drawer .df p,.srch li small,#page .tot .lab{opacity:.72}
+/* category cards became real links: keep the type colour, no underline */
+#page .arc a,#page .dd a{color:inherit;text-decoration:none}

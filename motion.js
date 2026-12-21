@@ -60,7 +60,8 @@ if(calm)return;
 /* ---------- intro: a workshop measuring line. It draws the Haru's width while the page loads,
    splits the screen open along that line, and the wordmark settles into the navigation ---------- */
 open(null);
-if(scrollY<50){
+/* phones skip the intro so the hero photo shows at once (it is the page's main content there) */
+if(scrollY<50&&!small.matches){
   const root=document.documentElement, logo=one('#s .logo'), ease='cubic-bezier(.16,.8,.2,1)', door='cubic-bezier(.76,0,.2,1)';
   const curtain=document.createElement('div');curtain.className='curtain';curtain.setAttribute('aria-hidden','true');
   curtain.innerHTML=`<i class="p top"></i><i class="p bot"></i>

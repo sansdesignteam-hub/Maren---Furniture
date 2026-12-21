@@ -144,13 +144,13 @@ small{font-size:14px;opacity:.65;display:block}
 .rm{position:relative;overflow:hidden}.stage{position:relative}.stage>.main{width:100%;display:block}
 .n{position:absolute;width:44px;height:44px;margin:-22px;z-index:2}.n:hover,.n.open{z-index:5}
 .n>button{width:44px;height:44px;border-radius:50%;border:0;background:#FBF3E8;color:#24140B;font:400 24px 'Marcellus',serif;cursor:pointer;box-shadow:0 0 0 8px #fbf3e84d;transition:rotate .45s cubic-bezier(.3,1.6,.4,1),background .3s,color .3s}
-.n:hover>button,.n.open>button{rotate:45deg;background:#24140B;color:#FBF3E8}
+.n.open>button{rotate:45deg;background:#24140B;color:#FBF3E8}
 .pop{position:absolute;width:290px;padding:10px;background:#FBF3E8;color:#24140B;box-shadow:0 30px 60px #1a0d0655;opacity:0;visibility:hidden;scale:.7;transition:opacity .35s,scale .55s cubic-bezier(.3,1.5,.4,1),translate .55s cubic-bezier(.3,1.5,.4,1),visibility .35s}
 .pop:after{content:"";position:absolute;width:100%;height:100%;left:0;top:0;z-index:-1}
 .pop.top{left:-123px;bottom:60px;transform-origin:50% 100%;translate:0 24px}
 .pop.left{right:60px;top:-150px;transform-origin:100% 50%;translate:24px 0}
 .pop.top:before,.pop.left:before{content:"";position:absolute}.pop.top:before{left:0;right:0;top:100%;height:20px}.pop.left:before{top:0;bottom:0;left:100%;width:20px}
-.n:hover .pop,.n.open .pop,.n:focus-within .pop{opacity:1;visibility:visible;scale:1;translate:0 0}
+.n.open .pop{opacity:1;visibility:visible;scale:1;translate:0 0}
 .pop img{width:100%;height:170px;object-fit:cover;display:block}
 .pop .pi{padding:16px 8px 6px}.pop h3{font-size:23px}
 .pop .pr1{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #24140b26}

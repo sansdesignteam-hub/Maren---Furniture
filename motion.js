@@ -26,7 +26,7 @@ const toggle=(btn,on,off)=>{const added=btn.classList.toggle('added');(btn.query
 const pins=$('.n');
 const open=p=>pins.forEach(o=>o.classList.toggle('open',o===p));
 pins.forEach(p=>{
-  p.onmouseenter=()=>open(p);
+  p.onmouseenter=()=>open(p);p.addEventListener('focusin',()=>open(p));
   one(':scope>button',p).onclick=e=>{e.stopPropagation();open(p)};
   one('.add',p).onclick=e=>{e.stopPropagation();toggle(e.currentTarget,'Added','Add')};
 });
@@ -54,36 +54,47 @@ new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
 if(calm)return;
 
-/* ---------- intro: the wordmark flies into the navigation while the hero builds behind it ---------- */
+/* ---------- intro: a workshop measuring line. It draws the Haru's width while the page loads,
+   splits the screen open along that line, and the wordmark settles into the navigation ---------- */
 open(null);
 if(scrollY<50){
-  const root=document.documentElement, logo=one('#s .logo'), ease='cubic-bezier(.16,.8,.2,1)';
+  const root=document.documentElement, logo=one('#s .logo'), ease='cubic-bezier(.16,.8,.2,1)', door='cubic-bezier(.76,0,.2,1)';
   const curtain=document.createElement('div');curtain.className='curtain';curtain.setAttribute('aria-hidden','true');
-  curtain.innerHTML='<i></i><div class="mark">'+['maren','studio'].map((w,r)=>`<span class="row2">${[...w].map((c,i)=>`<b style="--i:${i+r*3}">${c}</b>`).join('')}</span>`).join('')+'</div>';
+  curtain.innerHTML=`<i class="p top"></i><i class="p bot"></i>
+    <div class="mwrap"><div class="mark">${['maren','studio'].map((w,r)=>`<span class="row2">${[...w].map((c,i)=>`<b style="--i:${i+r*3}">${c}</b>`).join('')}</span>`).join('')}</div></div>
+    <div class="draft"><div class="rule"><s></s></div><span class="l">Haru Curved Sofa · Made to order</span><span class="r">W <em>000</em> cm</span></div>`;
   document.body.append(curtain);root.classList.add('intro');lenis?.stop();
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  const ready=Promise.all([...$('#s .bg,#s .front').map(i=>i.decode().catch(()=>0)),document.fonts.ready]);
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)), num=one('.draft em',curtain);
+  let loaded=false;
+  const ready=Promise.all([...$('#s .bg,#s .front').map(i=>i.decode().catch(()=>0)),document.fonts.ready]).then(()=>loaded=true);
+  /* the counter runs on time but waits at 200 until the hero photo is ready, then lands on 220 */
+  const t0=performance.now();let shown=0;
+  const count=now=>{if(!curtain.isConnected)return;const t=Math.min(1,(now-t0)/1300), goal=loaded?220:200*out(t);
+    shown+=(Math.min(goal,loaded&&t>=1?220:goal)-shown)*.18;num.textContent=String(Math.round(shown)).padStart(3,'0');requestAnimationFrame(count)};
+  requestAnimationFrame(count);
   let done=false; const anims=[];
-  const finish=()=>{if(done)return;done=true;anims.forEach(x=>x.finish());curtain.remove();root.classList.remove('intro');lenis?.start()};
-  curtain.onclick=()=>{root.classList.remove('intro');finish()};
-  Promise.all([Promise.race([ready,wait(2200)]),wait(1000)]).then(()=>{
+  const finish=()=>{if(done)return;done=true;anims.forEach(x=>x.finish());curtain.remove();root.classList.remove('intro');logo.style.visibility='';lenis?.start()};
+  curtain.onclick=finish;
+  Promise.all([Promise.race([ready,wait(2600)]),wait(1500)]).then(async()=>{
     if(done)return;
+    loaded=true;await wait(260);if(done)return;
     const mark=one('.mark',curtain), from=mark.getBoundingClientRect(), to=logo.getBoundingClientRect();
     const k=to.width/from.width, dx=to.left+to.width/2-from.left-from.width/2, dy=to.top+to.height/2-from.top-from.height/2;
     const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
-    go(mark,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],1100,0,'cubic-bezier(.76,0,.2,1)');
-    go(one('i',curtain),[{opacity:1},{opacity:0}],900,200,'ease-in-out');
-    $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.14)'},{transform:'none'}],1900));
-    go(one('#s .big text'),[{opacity:0,translate:'0 240px'},{opacity:1,translate:'0 0'}],1300,300);
-    go(one('#s .kick'),[{opacity:0},{opacity:1}],900,620);
+    go(one('.draft',curtain),[{opacity:1},{opacity:0}],300,0,'ease-out');
+    go(one('.top',curtain),[{transform:'none'},{transform:'translateY(-101%)'}],1150,120,door);
+    go(one('.bot',curtain),[{transform:'none'},{transform:'translateY(101%)'}],1150,120,door);
+    go(mark,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],1150,120,door);
+    $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.16)'},{transform:'none'}],2000,120));
+    go(one('#s .big text'),[{opacity:0,translate:'0 240px'},{opacity:1,translate:'0 0'}],1300,520);
+    go(one('#s .kick'),[{opacity:0},{opacity:1}],900,820);
     const rise=[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}];
-    $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,900,750+i*90));
-    $('#s nav .menu,#s nav>div').forEach(el=>go(el,[{opacity:0},{opacity:1}],700,900));
+    $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,900,950+i*90));
+    $('#s nav .menu,#s nav>div').forEach(el=>go(el,[{opacity:0},{opacity:1}],700,1050));
     root.classList.remove('intro');
-    /* hand over to the real logo the moment the wordmark lands */
     logo.style.visibility='hidden';
-    setTimeout(()=>{logo.style.visibility='';curtain.remove();lenis?.start()},1110);
-    setTimeout(()=>{done=true;anims.forEach(x=>x.cancel())},2300);
+    setTimeout(()=>{if(done)return;logo.style.visibility='';curtain.remove();lenis?.start()},1280);
+    setTimeout(()=>{done=true;anims.forEach(x=>x.cancel())},2500);
   });
 }
 

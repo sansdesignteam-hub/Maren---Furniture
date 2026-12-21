@@ -57,49 +57,47 @@ new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
 if(calm)return;
 
-/* ---------- intro: a workshop measuring line. It draws the Haru's width while the page loads,
-   splits the screen open along that line, and the wordmark settles into the navigation ---------- */
+/* ---------- intro, in place: the hero is visible from the first frame. A workshop measuring line
+   draws across the sofa and counts its width, then rises to become the line under the navigation.
+   Once per session; any scroll, tap or key skips it. ---------- */
 open(null);
-/* phones skip the intro so the hero photo shows at once (it is the page's main content there) */
-if(scrollY<50&&!small.matches){
-  const root=document.documentElement, logo=one('#s .logo'), ease='cubic-bezier(.16,.8,.2,1)', door='cubic-bezier(.76,0,.2,1)';
-  const curtain=document.createElement('div');curtain.className='curtain';curtain.setAttribute('aria-hidden','true');
-  curtain.innerHTML=`<i class="p top"></i><i class="p bot"></i>
-    <div class="mwrap"><div class="mark">${['maren','studio'].map((w,r)=>`<span class="row2">${[...w].map((c,i)=>`<b style="--i:${i+r*3}">${c}</b>`).join('')}</span>`).join('')}</div></div>
-    <div class="draft"><div class="rule"><s></s></div><span class="l">Haru Curved Sofa · Made to order</span><span class="r">W <em>000</em> cm</span></div>`;
-  document.body.append(curtain);root.classList.add('intro');lenis?.stop();
-  const wait=ms=>new Promise(r=>setTimeout(r,ms)), num=one('.draft em',curtain);
-  let loaded=false;
-  const ready=Promise.all([...$('#s .bg,#s .front').map(i=>i.decode().catch(()=>0)),document.fonts.ready]).then(()=>loaded=true);
-  /* the counter runs on time but waits at 200 until the hero photo is ready, then lands on 220 */
-  const t0=performance.now();let shown=0;
-  const count=now=>{if(!curtain.isConnected)return;const t=Math.min(1,(now-t0)/1300), goal=loaded?220:200*out(t);
-    shown+=(Math.min(goal,loaded&&t>=1?220:goal)-shown)*.18;num.textContent=String(Math.round(shown)).padStart(3,'0');requestAnimationFrame(count)};
+if(document.documentElement.classList.contains('intro')){
+  try{sessionStorage.setItem('mIntro','1')}catch(e){}
+  const root=document.documentElement, hero0=one('#s'), navEl=one('#s>nav');
+  const door='cubic-bezier(.76,0,.2,1)', ease='cubic-bezier(.16,.8,.2,1)';
+  const mbox=document.createElement('div');mbox.className='mbox';mbox.setAttribute('aria-hidden','true');
+  mbox.innerHTML='<div class="mline"><i class="t l"></i><i class="t r"></i><s></s><span class="mlab">W <em>000</em> cm</span></div>';
+  hero0.append(mbox);
+  const line=one('.mline',mbox), num=one('em',mbox), anims=[];
+  const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
+  go(one('s',line),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],950,150,door);
+  go(one('.l',line),[{opacity:0},{opacity:1}],200,150,'linear');
+  go(one('.r',line),[{opacity:0},{opacity:1}],200,1050,'linear');
+  go(one('.mlab',line),[{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],450,350);
+  $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.06)'},{transform:'none'}],2200,0));
+  go(navEl,[{borderBottomColor:'rgba(251,243,232,0)'},{borderBottomColor:'rgba(251,243,232,.2)'}],250,1950,'linear');
+  go(one('#s .kick'),[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],900,1350);
+  $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,1550+i*60,'linear'));
+  const rise=[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}];
+  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,1500+i*90));
+  root.classList.remove('intro');
+  /* the width count runs while the line draws */
+  const t0=performance.now();
+  const count=now=>{if(!mbox.isConnected)return;const t=clamp((now-t0-250)/950);num.textContent=String(Math.round(220*out(t))).padStart(3,'0');if(t<1)requestAnimationFrame(count)};
   requestAnimationFrame(count);
-  let done=false; const anims=[];
-  const finish=()=>{if(done)return;done=true;anims.forEach(x=>x.finish());curtain.remove();root.classList.remove('intro');logo.style.visibility='';lenis?.start()};
-  curtain.onclick=finish;
-  Promise.all([Promise.race([ready,wait(2600)]),wait(1500)]).then(async()=>{
-    if(done)return;
-    loaded=true;await wait(260);if(done)return;
-    const mark=one('.mark',curtain), from=mark.getBoundingClientRect(), to=logo.getBoundingClientRect();
-    const k=to.width/from.width, dx=to.left+to.width/2-from.left-from.width/2, dy=to.top+to.height/2-from.top-from.height/2;
-    const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
-    go(one('.draft',curtain),[{opacity:1},{opacity:0}],300,0,'ease-out');
-    go(one('.top',curtain),[{transform:'none'},{transform:'translateY(-101%)'}],1150,120,door);
-    go(one('.bot',curtain),[{transform:'none'},{transform:'translateY(101%)'}],1150,120,door);
-    go(mark,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],1150,120,door);
-    $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.16)'},{transform:'none'}],2000,120));
-    go(one('#s .big text'),[{translate:'0 240px'},{translate:'0 0'}],1300,520);
-    go(one('#s .kick'),[{opacity:0},{opacity:1}],900,820);
-    const rise=[{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}];
-    $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,900,950+i*90));
-    $('#s nav .menu,#s nav>div').forEach(el=>go(el,[{opacity:0},{opacity:1}],700,1050));
-    root.classList.remove('intro');
-    logo.style.visibility='hidden';
-    setTimeout(()=>{if(done)return;logo.style.visibility='';curtain.remove();lenis?.start()},1280);
-    setTimeout(()=>{done=true;anims.forEach(x=>x.cancel())},2500);
-  });
+  let done=false;
+  const end=()=>{if(done)return;done=true;anims.forEach(x=>{try{x.finish()}catch(e){}});mbox.remove();setTimeout(()=>anims.forEach(x=>x.cancel()),50);skip.forEach(([t,f])=>removeEventListener(t,f))};
+  const skip=[['wheel',end],['touchstart',end],['keydown',end],['pointerdown',end]];
+  skip.forEach(([t,f])=>addEventListener(t,f,{passive:true}));
+  /* the line lifts into the navigation divider */
+  setTimeout(()=>{if(done)return;
+    const r=line.getBoundingClientRect(), n=navEl.getBoundingClientRect(), k=r.width/line.offsetWidth||1;
+    const dx=(n.left+n.width/2-(r.left+r.width/2))/k, dy=(n.bottom-r.top)/k, sx=n.width/r.width;
+    go(one('.mlab',line),[{opacity:1},{opacity:0}],250,0,'linear');
+    go(one('.l',line),[{opacity:1},{opacity:0}],250,0,'linear');go(one('.r',line),[{opacity:1},{opacity:0}],250,0,'linear');
+    go(line,[{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:1,offset:.85},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:0}],900,0,door);
+    setTimeout(end,1500);
+  },1250);
 }
 
 /* ---------- headline line masks ---------- */

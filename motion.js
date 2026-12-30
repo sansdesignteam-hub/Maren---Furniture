@@ -75,6 +75,7 @@ if(calm)return;
    draws across the sofa and counts its width, then rises to become the line under the navigation.
    Once per session; any scroll, tap or key skips it. ---------- */
 open(null);
+if(document.documentElement.classList.contains('intro')&&scrollY>50)document.documentElement.classList.remove('intro');
 if(document.documentElement.classList.contains('intro')){
   try{sessionStorage.setItem('mIntro','1')}catch(e){}
   const root=document.documentElement, hero0=one('#s'), navEl=one('#s>nav');
@@ -90,10 +91,11 @@ if(document.documentElement.classList.contains('intro')){
   go(one('.mlab',line),[{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],450,350);
   $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.06)'},{transform:'none'}],2200,0));
   go(navEl,[{borderBottomColor:'rgba(251,243,232,0)'},{borderBottomColor:'rgba(251,243,232,.2)'}],250,1950,'linear');
-  go(one('#s .kick'),[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],900,1350);
+  const early=small.matches;
+  go(one('#s .kick'),[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],900,early?500:1350);
   $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,1550+i*60,'linear'));
   const rise=[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}];
-  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,1500+i*90));
+  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,(early?650:1500)+i*90));
   root.classList.remove('intro');
   /* the width count runs while the line draws */
   const t0=performance.now();
@@ -101,7 +103,7 @@ if(document.documentElement.classList.contains('intro')){
   requestAnimationFrame(count);
   let done=false;
   const end=()=>{if(done)return;done=true;anims.forEach(x=>{try{x.finish()}catch(e){}});mbox.remove();setTimeout(()=>anims.forEach(x=>x.cancel()),50);skip.forEach(([t,f])=>removeEventListener(t,f))};
-  const skip=[['wheel',end],['touchstart',end],['keydown',end],['pointerdown',end]];
+  const skip=[['wheel',end],['touchstart',end],['keydown',end],['pointerdown',end],['scroll',end]];
   skip.forEach(([t,f])=>addEventListener(t,f,{passive:true}));
   /* the line lifts into the navigation divider */
   setTimeout(()=>{if(done)return;

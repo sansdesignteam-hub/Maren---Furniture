@@ -2,6 +2,11 @@
 const $=(s,r=document)=>[...r.querySelectorAll(s)], one=(s,r=document)=>r.querySelector(s);
 /* loading order: the hero photo first, then its sofa cut-out, then section photos as they come near */
 {
+  const later=$('img[data-src]:not(.pop img)');
+  /* images inside a sideways scroller load together when the scroller comes near (it clips them from the observer) */
+  const show=i=>{if(!i.dataset.src)return;i.src=i.dataset.src;i.removeAttribute('data-src')};
+  const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;(t.matches('img')?[t]:$('img[data-src]',t)).forEach(show);near.unobserve(t)}),{rootMargin:'400px 0px'});
+  const groups=new Set();later.forEach(i=>{const g=i.closest('.arc');g?groups.add(g):near.observe(i)});groups.forEach(g=>near.observe(g));
   const pills=$('[data-bg]');
   const io=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){pills.forEach(p=>p.style.backgroundImage=`url(${p.dataset.bg})`);o.disconnect()}},{rootMargin:'600px 0px'});
   pills.length&&io.observe(pills[0].parentElement);}

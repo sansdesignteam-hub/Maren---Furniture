@@ -1,14 +1,15 @@
 (()=>{
 const $=(s,r=document)=>[...r.querySelectorAll(s)], one=(s,r=document)=>r.querySelector(s);
 const make=(cls,html,tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;document.body.append(e);return e};
+const srcOf=i=>i.getAttribute('data-src')||i.getAttribute('src');
 const money=n=>'$'+n.toLocaleString('en-US'), num=t=>+t.replace(/[^\d]/g,'');
 
 /* ---------- cart drawer: its contents are simply every "added" button on the page ---------- */
 const products=new Map();
 const reg=(btn,name,price,img)=>{if(btn)products.set(btn,{name,price:num(price),img})};
 reg(one('#s .buyrow i'),'Haru Curved Sofa','$1,890','web/hero-sofa.webp');
-$('.lu article').forEach(a=>reg(one('.inf i',a),one('h3',a).textContent,one('.inf b',a).textContent,one('.box img',a).getAttribute('src')));
-$('.n').forEach(p=>reg(one('.add',p),one('h3',p).textContent,one('.pr1 b',p).textContent,one('.pop img',p).getAttribute('src')));
+$('.lu article').forEach(a=>reg(one('.inf i',a),one('h3',a).textContent,one('.inf b',a).textContent,srcOf(one('.box img',a))));
+$('.n').forEach(p=>reg(one('.add',p),one('h3',p).textContent,one('.pr1 b',p).textContent,srcOf(one('.pop img',p))));
 
 const veil=make('veil','');
 const srch=make('srch','<button class="x" aria-label="Close search">×</button><input type="search" placeholder="Search chairs, tables, lamps" aria-label="Search"><ul></ul>');

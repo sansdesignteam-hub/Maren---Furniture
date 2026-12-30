@@ -71,56 +71,45 @@ new IntersectionObserver(es=>{if(small.matches&&!es[0].isIntersecting)open(null)
 $('a',bar).forEach(a=>a.onclick=e=>{e.preventDefault();const t=one(a.getAttribute('href'));marenScroll(t,t.matches('.rm'))});
 if(calm)return;
 
-/* ---------- intro, in place: the hero is visible from the first frame. A workshop measuring line
-   draws across the sofa and counts its width, then rises to become the line under the navigation.
-   Once per session; any scroll, tap or key skips it. ---------- */
+/* ---------- preloader "sketch to sofa": on the walnut backdrop the Haru sofa is drawn exactly where it
+   stands in the hero; the backdrop then fades so the photo appears under the lines, the lines dissolve and
+   the hero type settles. Once per session; any scroll, tap or key skips it. ---------- */
 open(null);
-if(document.documentElement.classList.contains('intro')&&scrollY>50)document.documentElement.classList.remove('intro');
-if(document.documentElement.classList.contains('intro')){
+const root=document.documentElement, pre=one('.pre');
+if(root.classList.contains('intro')&&(scrollY>50||!pre))root.classList.remove('intro');
+if(root.classList.contains('intro')){
   try{sessionStorage.setItem('mIntro','1')}catch(e){}
-  const root=document.documentElement, hero0=one('#s'), navEl=one('#s>nav');
-  const door='cubic-bezier(.76,0,.2,1)', ease='cubic-bezier(.16,.8,.2,1)';
-  const mbox=document.createElement('div');mbox.className='mbox';mbox.setAttribute('aria-hidden','true');
-  mbox.innerHTML='<div class="mline"><i class="t l"></i><i class="t r"></i><s></s><b></b><span class="mlab">W <em>000</em><span class="dx">&nbsp;·&nbsp;D 98&nbsp;·&nbsp;H 76</span> cm</span></div>';
-  hero0.append(mbox);
-  const line=one('.mline',mbox), num=one('em',mbox), anims=[];
+  pre.classList.add('run');
+  const navEl=one('#s>nav'), front=one('#s .front'), bg=one('#s .bg'), sk=one('.sk',pre), num=one('.br',pre), anims=[];
+  const door='cubic-bezier(.76,0,.2,1)', ease='cubic-bezier(.16,.8,.2,1)', rise0='cubic-bezier(.22,1,.36,1)';
   const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
-  const early=small.matches, rise0='cubic-bezier(.22,1,.36,1)';
-  /* the photo settles while EVENINGS rises out of a fixed line at its baseline */
-  $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.06)'},{transform:'none'}],2200,0));
-  go(one('#s .big'),[{transform:'translateY(18%)',clipPath:'inset(0 0 80% 0)'},{transform:'none',clipPath:'inset(0 0 62% 0)'}],1300,100,rise0);
-  /* the kicker is written on, left to right */
-  go(one('#s .kick'),[{clipPath:'inset(-20% 100% -20% 0)',translate:'0 10px'},{clipPath:'inset(-20% 0 -20% 0)',translate:'0 0'}],1000,early?500:700,door);
-  /* the tape: line and ruler ticks draw together, the width counts, then depth and height join */
-  go(one('s',line),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],900,250,door);
-  go(one('b',line),[{transform:'scaleX(0)',opacity:.8},{transform:'scaleX(1)',opacity:.8}],900,250,door);
-  go(one('.l',line),[{opacity:0},{opacity:1}],200,250,'linear');
-  go(one('.r',line),[{opacity:0},{opacity:1}],200,1100,'linear');
-  go(one('.mlab',line),[{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],450,400);
-  go(one('.dx',line),[{maxWidth:'0px',marginRight:'-.06em',opacity:0},{maxWidth:'12em',marginRight:'0px',opacity:1}],450,1200,door);
-  go(navEl,[{borderBottomColor:'rgba(251,243,232,0)'},{borderBottomColor:'rgba(251,243,232,.2)'}],250,2350,'linear');
-  $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,1950+i*60,'linear'));
-  const rise=[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}];
-  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,(early?650:1300)+i*90));
-  root.classList.remove('intro');
-  /* the width count runs while the line draws */
+  const place=()=>{const r=front.getBoundingClientRect();Object.assign(sk.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',visibility:'visible'})};
+  place();addEventListener('resize',place);
+  const zoom=[sk,front,bg];zoom.forEach(el=>el.style.transform='scale(1.04)');
+  $('path',sk).forEach((p,i,all)=>go(p,[{strokeDashoffset:1},{strokeDashoffset:0}],i===all.length-1?600:820,i===all.length-1?700:80+i*45,door));
+  go(one('.dl',pre),[{opacity:0},{opacity:1}],400,1000,'linear');
+  let loaded=false, done=false, revealed=false;
+  Promise.race([Promise.all([front,bg].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,2600))]).then(()=>{loaded=true});
   const t0=performance.now();
-  const count=now=>{if(!mbox.isConnected)return;const t=clamp((now-t0-350)/900);num.textContent=String(Math.round(220*out(t))).padStart(3,'0');if(t<1)requestAnimationFrame(count)};
-  requestAnimationFrame(count);
-  let done=false;
-  const end=()=>{if(done)return;done=true;anims.forEach(x=>{try{x.finish()}catch(e){}});mbox.remove();setTimeout(()=>anims.forEach(x=>x.cancel()),50);skip.forEach(([t,f])=>removeEventListener(t,f))};
+  const tick=now=>{if(done||revealed)return;let p=clamp((now-t0)/1300);if(!loaded)p=Math.min(p,.92);num.textContent=String(Math.round(p*100)).padStart(3,'0');if(p>=1)reveal();else requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const reveal=()=>{revealed=true;
+    go(one('.pbg',pre),[{opacity:1},{opacity:0}],750,0,'cubic-bezier(.4,0,.2,1)');
+    $('.pc,.dl',pre).forEach(el=>go(el,[{opacity:1},{opacity:0}],300,0,'linear'));
+    go(one('svg',sk),[{opacity:1},{opacity:0}],700,550,'linear');
+    zoom.forEach(el=>go(el,[{transform:'scale(1.04)'},{transform:'none'}],1600,0,ease));
+    go(one('#s .big'),[{transform:'translateY(18%)',clipPath:'inset(0 0 80% 0)'},{transform:'none',clipPath:'inset(0 0 62% 0)'}],1300,250,rise0);
+    go(one('#s .kick'),[{clipPath:'inset(-20% 100% -20% 0)',translate:'0 10px'},{clipPath:'inset(-20% 0 -20% 0)',translate:'0 0'}],1000,450,door);
+    $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,500+i*60,'linear'));
+    $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}],800,350+i*90));
+    setTimeout(end,1900)};
+  const end=()=>{if(done)return;done=true;
+    anims.forEach(x=>{try{x.finish()}catch(e){}});zoom.forEach(el=>el.style.transform='');
+    pre.remove();root.classList.remove('intro');removeEventListener('resize',place);
+    setTimeout(()=>anims.forEach(x=>x.cancel()),50);skip.forEach(([t,f])=>removeEventListener(t,f))};
   const skip=[['wheel',end],['touchstart',end],['keydown',end],['pointerdown',end],['scroll',end]];
   skip.forEach(([t,f])=>addEventListener(t,f,{passive:true}));
-  /* the line lifts into the navigation divider */
-  setTimeout(()=>{if(done)return;
-    const r=line.getBoundingClientRect(), n=navEl.getBoundingClientRect(), k=r.width/line.offsetWidth||1;
-    const dx=(n.left+n.width/2-(r.left+r.width/2))/k, dy=(n.bottom-r.top)/k, sx=n.width/r.width;
-    go(one('.mlab',line),[{opacity:1},{opacity:0}],250,0,'linear');
-    go(one('b',line),[{opacity:.8},{opacity:0}],250,0,'linear');go(one('.l',line),[{opacity:1},{opacity:0}],250,0,'linear');go(one('.r',line),[{opacity:1},{opacity:0}],250,0,'linear');
-    go(line,[{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:1,offset:.85},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:0}],900,0,door);
-    setTimeout(end,1100);
-  },1650);
-}
+}else pre?.remove();
 
 /* ---------- headline line masks ---------- */
 $('.v h2,.ft h2,.lu h2').forEach(h=>{h.classList.add('lines');h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map((l,i)=>`<span class="ln1"><span style="--i:${i}">${l}</span></span>`).join('')});

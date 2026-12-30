@@ -51,6 +51,3 @@ html #page .n>button{font-size:0!important}
 /* footer credit links: hit area at least 24 px on screen (44 px on touch) without moving the text */
 #page .sb a{padding-block:max(0px,calc((26px / var(--k,1) - 1.25em) / 2));margin-block:calc(-1 * max(0px,calc((26px / var(--k,1) - 1.25em) / 2)))}
 @media (pointer:coarse){#page .sb a{padding-block:max(0px,calc((44px / var(--k,1) - 1.25em) / 2));margin-block:calc(-1 * max(0px,calc((44px / var(--k,1) - 1.25em) / 2)))}}
-/* safety net: the intro hides a few hero pieces; if the scripts fail they still appear */
-@keyframes introSafe{to{opacity:1}}
-.intro #s .kick,.intro #s .desc,.intro #s .cta,.intro #s .card,.intro #s footer,.intro #s nav>*{animation:introSafe .5s 2.5s forwards}

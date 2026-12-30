@@ -81,7 +81,7 @@ $('#s nav .it').forEach(it=>{const t=it.firstChild.textContent.trim();
   if(t==='Collections')route(it,()=>go(one('.s-cat'),'center'));
   else if(t==='Rooms')route(it,()=>go(one('.rm'),'center'));
   else if(t==='Materials')route(it,routes.materials);
-  else if(t==='Search')route(it,()=>{show(srch);one('input',srch).focus()});
+  else if(t==='Search')route(it,()=>{find();show(srch);one('input',srch).focus()});
   else if(t==='Sign in')route(it,()=>say('Accounts are not part of this concept.'));
   it.addEventListener('mouseleave',()=>it.classList.remove('closed'));it.addEventListener('focusout',()=>it.classList.remove('closed'))});
 $('#s .dd a').forEach(a=>route(a,routes[key(one('span',a).textContent)]||(()=>0)));
@@ -113,9 +113,9 @@ const items=[...new Map([...products].map(([b,p])=>[p.name,[b,p]])).values()];
 const find=()=>{const q=input.value.trim().toLowerCase();
   const hits=items.filter(([b,p])=>!q||(p.name+' '+specs[p.name][0]).toLowerCase().includes(q));
   list.innerHTML=hits.length?'':'<li class="none">Nothing found for “'+q.replace(/[<>&]/g,'')+'”.</li>';
-  hits.forEach(([b,p])=>{const li=document.createElement('li');li.tabIndex=0;li.innerHTML=`<img src="${p.img}" alt=""><div><h5>${p.name}</h5><small>${specs[p.name][0]}</small></div><b>${money(p.price)}</b>`;
+  hits.forEach(([b,p])=>{const li=document.createElement('li');li.tabIndex=0;li.innerHTML=`<img src="${p.img}" alt="" loading="lazy"><div><h5>${p.name}</h5><small>${specs[p.name][0]}</small></div><b>${money(p.price)}</b>`;
     li.onclick=()=>openQuick(b);li.onkeydown=e=>{if(e.key==='Enter')openQuick(b)};list.append(li)})};
-input.oninput=find;find();
+input.oninput=find;
 
 /* newsletter */
 const field=one('.inp'),sub=one('.btn',field),mail=document.createElement('input');

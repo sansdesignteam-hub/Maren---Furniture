@@ -81,25 +81,31 @@ if(document.documentElement.classList.contains('intro')){
   const root=document.documentElement, hero0=one('#s'), navEl=one('#s>nav');
   const door='cubic-bezier(.76,0,.2,1)', ease='cubic-bezier(.16,.8,.2,1)';
   const mbox=document.createElement('div');mbox.className='mbox';mbox.setAttribute('aria-hidden','true');
-  mbox.innerHTML='<div class="mline"><i class="t l"></i><i class="t r"></i><s></s><span class="mlab">W <em>000</em> cm</span></div>';
+  mbox.innerHTML='<div class="mline"><i class="t l"></i><i class="t r"></i><s></s><b></b><span class="mlab">W <em>000</em><span class="dx">&nbsp;·&nbsp;D 98&nbsp;·&nbsp;H 76</span> cm</span></div>';
   hero0.append(mbox);
   const line=one('.mline',mbox), num=one('em',mbox), anims=[];
   const go=(el,frames,duration,delay=0,easing=ease)=>{if(el)anims.push(el.animate(frames,{duration,delay,easing,fill:'both'}))};
-  go(one('s',line),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],950,150,door);
-  go(one('.l',line),[{opacity:0},{opacity:1}],200,150,'linear');
-  go(one('.r',line),[{opacity:0},{opacity:1}],200,1050,'linear');
-  go(one('.mlab',line),[{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],450,350);
+  const early=small.matches, rise0='cubic-bezier(.22,1,.36,1)';
+  /* the photo settles while EVENINGS rises out of a fixed line at its baseline */
   $('#s .bg,#s .front').forEach(el=>go(el,[{transform:'scale(1.06)'},{transform:'none'}],2200,0));
-  go(navEl,[{borderBottomColor:'rgba(251,243,232,0)'},{borderBottomColor:'rgba(251,243,232,.2)'}],250,1950,'linear');
-  const early=small.matches;
-  go(one('#s .kick'),[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],900,early?500:1350);
-  $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,1550+i*60,'linear'));
+  go(one('#s .big'),[{transform:'translateY(18%)',clipPath:'inset(0 0 80% 0)'},{transform:'none',clipPath:'inset(0 0 62% 0)'}],1300,100,rise0);
+  /* the kicker is written on, left to right */
+  go(one('#s .kick'),[{clipPath:'inset(-20% 100% -20% 0)',translate:'0 10px'},{clipPath:'inset(-20% 0 -20% 0)',translate:'0 0'}],1000,early?500:700,door);
+  /* the tape: line and ruler ticks draw together, the width counts, then depth and height join */
+  go(one('s',line),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],900,250,door);
+  go(one('b',line),[{transform:'scaleX(0)',opacity:.8},{transform:'scaleX(1)',opacity:.8}],900,250,door);
+  go(one('.l',line),[{opacity:0},{opacity:1}],200,250,'linear');
+  go(one('.r',line),[{opacity:0},{opacity:1}],200,1100,'linear');
+  go(one('.mlab',line),[{opacity:0,translate:'-50% 8px'},{opacity:1,translate:'-50% 0'}],450,400);
+  go(one('.dx',line),[{maxWidth:'0px',marginRight:'-.06em',opacity:0},{maxWidth:'12em',marginRight:'0px',opacity:1}],450,1200,door);
+  go(navEl,[{borderBottomColor:'rgba(251,243,232,0)'},{borderBottomColor:'rgba(251,243,232,.2)'}],250,2350,'linear');
+  $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,1950+i*60,'linear'));
   const rise=[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}];
-  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,(early?650:1500)+i*90));
+  $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,rise,800,(early?650:1300)+i*90));
   root.classList.remove('intro');
   /* the width count runs while the line draws */
   const t0=performance.now();
-  const count=now=>{if(!mbox.isConnected)return;const t=clamp((now-t0-250)/950);num.textContent=String(Math.round(220*out(t))).padStart(3,'0');if(t<1)requestAnimationFrame(count)};
+  const count=now=>{if(!mbox.isConnected)return;const t=clamp((now-t0-350)/900);num.textContent=String(Math.round(220*out(t))).padStart(3,'0');if(t<1)requestAnimationFrame(count)};
   requestAnimationFrame(count);
   let done=false;
   const end=()=>{if(done)return;done=true;anims.forEach(x=>{try{x.finish()}catch(e){}});mbox.remove();setTimeout(()=>anims.forEach(x=>x.cancel()),50);skip.forEach(([t,f])=>removeEventListener(t,f))};
@@ -110,10 +116,10 @@ if(document.documentElement.classList.contains('intro')){
     const r=line.getBoundingClientRect(), n=navEl.getBoundingClientRect(), k=r.width/line.offsetWidth||1;
     const dx=(n.left+n.width/2-(r.left+r.width/2))/k, dy=(n.bottom-r.top)/k, sx=n.width/r.width;
     go(one('.mlab',line),[{opacity:1},{opacity:0}],250,0,'linear');
-    go(one('.l',line),[{opacity:1},{opacity:0}],250,0,'linear');go(one('.r',line),[{opacity:1},{opacity:0}],250,0,'linear');
+    go(one('b',line),[{opacity:.8},{opacity:0}],250,0,'linear');go(one('.l',line),[{opacity:1},{opacity:0}],250,0,'linear');go(one('.r',line),[{opacity:1},{opacity:0}],250,0,'linear');
     go(line,[{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:1,offset:.85},{transform:`translate(${dx}px,${dy}px) scaleX(${sx})`,opacity:0}],900,0,door);
-    setTimeout(end,1500);
-  },1250);
+    setTimeout(end,1100);
+  },1650);
 }
 
 /* ---------- headline line masks ---------- */

@@ -86,15 +86,15 @@ if(root.classList.contains('intro')){
   const place=()=>{const r=front.getBoundingClientRect();Object.assign(sk.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',visibility:'visible'})};
   place();addEventListener('resize',place);
   const zoom=[sk,front,bg];zoom.forEach(el=>el.style.transform='scale(1.04)');
-  $('path',sk).forEach((p,i,all)=>go(p,[{strokeDashoffset:1},{strokeDashoffset:0}],i===all.length-1?600:820,i===all.length-1?700:80+i*45,door));
-  go(one('.dl',pre),[{opacity:0},{opacity:1}],400,1000,'linear');
+  $('path',sk).forEach((p,i,all)=>go(p,[{strokeDashoffset:1},{strokeDashoffset:0}],i===all.length-1?500:640,i===all.length-1?520:40+i*34,door));
+  go(one('.dl',pre),[{opacity:0},{opacity:1}],300,760,'linear');
   let loaded=false, done=false, revealed=false;
   Promise.race([Promise.all([front,bg].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,2600))]).then(()=>{loaded=true});
   const t0=performance.now();
-  const tick=now=>{if(done||revealed)return;let p=clamp((now-t0)/1300);if(!loaded)p=Math.min(p,.92);num.textContent=String(Math.round(p*100)).padStart(3,'0');if(p>=1)reveal();else requestAnimationFrame(tick)};
+  const tick=now=>{if(done||revealed)return;let p=clamp((now-t0)/1000);if(!loaded)p=Math.min(p,.92);num.textContent=String(Math.round(p*100)).padStart(3,'0');if(p>=1)reveal();else requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
   const reveal=()=>{revealed=true;
-    go(one('.pbg',pre),[{opacity:1},{opacity:0}],750,0,'cubic-bezier(.4,0,.2,1)');
+    go(one('.pbg',pre),[{opacity:1},{opacity:0}],650,0,'cubic-bezier(.4,0,.2,1)');
     $('.pc,.dl',pre).forEach(el=>go(el,[{opacity:1},{opacity:0}],300,0,'linear'));
     go(one('svg',sk),[{opacity:1},{opacity:0}],700,550,'linear');
     zoom.forEach(el=>go(el,[{transform:'scale(1.04)'},{transform:'none'}],1600,0,ease));
@@ -102,7 +102,7 @@ if(root.classList.contains('intro')){
     go(one('#s .kick'),[{clipPath:'inset(-20% 100% -20% 0)',translate:'0 10px'},{clipPath:'inset(-20% 0 -20% 0)',translate:'0 0'}],1000,450,door);
     $('#s nav .menu,#s nav>div,#s nav>.logo').forEach((el,i)=>go(el,[{opacity:0},{opacity:1}],600,500+i*60,'linear'));
     $('#s .desc,#s .cta,#s .card,#s footer').forEach((el,i)=>go(el,[{opacity:0,translate:'0 32px'},{opacity:1,translate:'0 0'}],800,350+i*90));
-    setTimeout(end,1900)};
+    setTimeout(end,1800)};
   const end=()=>{if(done)return;done=true;
     anims.forEach(x=>{try{x.finish()}catch(e){}});zoom.forEach(el=>el.style.transform='');
     pre.remove();root.classList.remove('intro');removeEventListener('resize',place);

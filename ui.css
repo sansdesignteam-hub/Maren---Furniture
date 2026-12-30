@@ -48,3 +48,6 @@ html #page .n>button{font-size:0!important}
 #page .frame img{height:100%}
 /* hero card caption keeps 4.5:1 on the cream card */
 #page #s .card small{opacity:1;color:#5c5047}
+/* footer credit links: hit area at least 24 px on screen (44 px on touch) without moving the text */
+#page .sb a{padding-block:max(0px,calc((26px / var(--k,1) - 1.25em) / 2));margin-block:calc(-1 * max(0px,calc((26px / var(--k,1) - 1.25em) / 2)))}
+@media (pointer:coarse){#page .sb a{padding-block:max(0px,calc((44px / var(--k,1) - 1.25em) / 2));margin-block:calc(-1 * max(0px,calc((44px / var(--k,1) - 1.25em) / 2)))}}

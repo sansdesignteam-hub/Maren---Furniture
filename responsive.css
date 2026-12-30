@@ -8,7 +8,7 @@ html #page #s{--top:92px;width:100%;height:auto;display:flex;flex-direction:colu
 html #page #s>.bg,html #page #s>.front,html #page #s>.big{position:absolute;inset:auto;top:var(--top);left:-22.5vw;width:124vw;height:93vw;max-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
 html #page #s>.big{-webkit-mask-image:none;mask-image:none;translate:none!important}
 html #page #s>.shade,html #page #s>.dot,html #page #s>.ln{display:none}
-html #page #s>.kick{left:4vw;top:calc(var(--top) + 9vw);font-size:9vw;translate:none!important;opacity:1!important}
+html #page #s>.kick{left:4vw;top:calc(var(--top) + 9vw);font-size:9vw}
 html #page #s>nav{left:20px;right:20px;top:18px;padding-bottom:16px}
 html #page nav .it:not(.cart){display:none}
 html #page nav .logo{font-size:21px;margin-left:-28px}

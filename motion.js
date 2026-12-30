@@ -1,5 +1,11 @@
 (()=>{
 const $=(s,r=document)=>[...r.querySelectorAll(s)], one=(s,r=document)=>r.querySelector(s);
+/* loading order: the hero photo first, then its sofa cut-out, then section photos as they come near */
+{
+  const pills=$('[data-bg]');
+  const io=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){pills.forEach(p=>p.style.backgroundImage=`url(${p.dataset.bg})`);o.disconnect()}},{rootMargin:'600px 0px'});
+  pills.length&&io.observe(pills[0].parentElement);}
+
 const clamp=v=>Math.max(0,Math.min(1,v)), out=t=>1-Math.pow(1-t,3);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,7 +30,10 @@ const fly=from=>{if(calm)return;const a=from.getBoundingClientRect(),dot=documen
 const toggle=(btn,on,off)=>{const added=btn.classList.toggle('added');(btn.querySelector('.lb')||btn).textContent=added?on:off;setCount(added?1:-1);if(added)fly(btn)};
 
 const pins=$('.n');
-const open=p=>pins.forEach(o=>o.classList.toggle('open',o===p));
+/* popup photos are fetched once the room comes near, not with the first screen */
+const popImgs=()=>$('.pop img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){popImgs();o.disconnect()}},{rootMargin:'800px 0px'}).observe(one('.rm'));
+const open=p=>{if(p)popImgs();pins.forEach(o=>o.classList.toggle('open',o===p))};
 pins.forEach(p=>{
   p.onmouseenter=()=>open(p);p.addEventListener('focusin',()=>open(p));
   one(':scope>button',p).onclick=e=>{e.stopPropagation();open(p)};
